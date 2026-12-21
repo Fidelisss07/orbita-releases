@@ -2,7 +2,7 @@
 # que é de onde o Orbita instalado baixa as atualizações (electron-updater).
 #
 # No orbita-releases (público): roda a cada push no main. Se a versão do package.json ainda não tem
-# Release, gera o instalador e publica com o próprio GITHUB_TOKEN (não precisa de token extra).
+# Release completo, gera o instalador e publica com o próprio GITHUB_TOKEN (não precisa de token extra).
 # No repositório privado de desenvolvimento: só roda à mão (aba Actions) e só confere se o instalador
 # é gerado, sem publicar. O código chega ao público pelo scripts/publicar.sh.
 name: Instalador Windows
@@ -26,8 +26,9 @@ jobs:
         run: |
           v=$(node -p "require('./package.json').version")
           echo "v=$v" >> "$GITHUB_OUTPUT"
-          code=$(curl -s -o /dev/null -w '%{http_code}' "https://api.github.com/repos/${{ github.repository }}/releases/tags/v$v")
-          if [ "$PUBLICO" = "sim" ] && [ "$code" = "200" ]; then
+          # Já publicada = o Release existe E tem o latest.yml (sem ele o app não vê a versão).
+          tem=$(curl -s "https://api.github.com/repos/${{ github.repository }}/releases/tags/v$v" | grep -c '"name": "latest.yml"' || true)
+          if [ "$PUBLICO" = "sim" ] && [ "$tem" != "0" ]; then
             echo "A versão $v já está publicada; nada a fazer."
             echo "nova=nao" >> "$GITHUB_OUTPUT"
           else
@@ -44,10 +45,19 @@ jobs:
         run: npm run typecheck
       - if: steps.versao.outputs.nova == 'sim'
         run: npm test
-      - name: Instalador (publica no orbita-releases)
+      - name: Instalador
         if: steps.versao.outputs.nova == 'sim'
+        run: npm run dist
+      # Publica os três arquivos de uma vez com o gh. (O electron-builder envia em paralelo e, sem Release
+      # criado antes, dois envios tentam criar o mesmo Release e um falha.)
+      - name: Publica no orbita-releases
+        if: steps.versao.outputs.nova == 'sim' && env.PUBLICO == 'sim'
         shell: bash
         run: |
-          if [ "$PUBLICO" = "sim" ]; then npm run release; else npm run dist; fi
+          v=${{ steps.versao.outputs.v }}
+          gh release delete "v$v" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v$v" dist/Orbita-Setup-$v.exe dist/Orbita-Setup-$v.exe.blockmap dist/latest.yml \
+            --title "Orbita $v" --target "$GITHUB_SHA" --latest \
+            --notes "Baixe o Orbita-Setup-$v.exe e instale. Quem já tem o Orbita instalado recebe esta versão sozinho."
         env:
           GH_TOKEN: ${{ github.token }}
