@@ -13,6 +13,7 @@ import {
   type WebContents
 } from 'electron'
 import { EventEmitter } from 'node:events'
+import { join } from 'node:path'
 import { PAGE_CHANNELS, UI_CHANNELS, validate } from '../shared/ipc'
 import { matchShortcut, type Action } from '../shared/shortcuts'
 import { SwitcherMachine, type SwitcherEffect } from '../shared/switcherMachine'
@@ -24,6 +25,8 @@ import { handleProtocol, internalPage, PAGE_URL, type INTERNAL_PAGES, setThumbPr
 import type { SettingsStore } from './settings'
 import { INCOGNITO_PARTITION, MAIN_PARTITION, NEWTAB_URL, TabManager, type Tab } from './tabs/TabManager'
 import { CHROME_HEIGHT, Overlay, TOP_HEIGHTS } from './ui/Overlay'
+import { Panels } from './panels'
+import { LIMIT_OPTIONS } from '../shared/limiter'
 
 const EDGE_PX = 6
 const TOP_DWELL_MS = 200
@@ -45,7 +48,8 @@ const PAGE_ACCESS: Partial<Record<string, string[]>> = {
   'profiles:switch': ['settings'],
   'app:setDefault': ['settings'],
   'metrics:save': ['uso'],
-  'metrics:clear': ['uso']
+  'metrics:clear': ['uso'],
+  'limiter:measure': ['uso', 'settings']
 }
 
 /**
@@ -55,6 +59,7 @@ export class Browser extends EventEmitter {
   readonly win: BrowserWindow
   readonly tabs: TabManager
   readonly overlay: Overlay
+  readonly panels: Panels
   readonly switcher = new SwitcherMachine()
   private switcherTimer: NodeJS.Timeout | null = null
   private uiHandlers = new Map<string, Handler>()
@@ -103,6 +108,8 @@ export class Browser extends EventEmitter {
       backgroundColor: '#05070d',
       show: false,
       title: 'Orbita',
+      // No app instalado o Windows usa o ícone do .exe; aqui é só para rodar em desenvolvimento.
+      icon: app.isPackaged ? undefined : join(app.getAppPath(), 'build', 'icon.png'),
       webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false }
     })
     const bounds = db.get<Electron.Rectangle & { maximized?: boolean }>('windowBounds')
@@ -125,6 +132,13 @@ export class Browser extends EventEmitter {
       autoplayBlocked: () => this.settings.get().blockAutoplay
     })
     setThumbProvider((id) => this.tabs.get(id)?.thumb ?? null)
+    this.panels = new Panels(this.win, this.settings, this.db, {
+      layout: () => this.layout(),
+      onInput: (wc, e, input) => this.onInput(wc, e, input),
+      openTab: (url) => this.tabs.create({ url }),
+      guard: (e, url, wc) => this.guardNavigation(e, url, wc)
+    })
+    this.panels.on('changed', () => this.scheduleState())
     this.overlay = new Overlay(this.win, (wc, e, input) => this.onInput(wc, e, input))
 
     this.tabs.on('changed', () => this.scheduleState())
@@ -216,9 +230,13 @@ export class Browser extends EventEmitter {
     }
     this.barWasFixed = fixed
     const top = fixed ? Math.min(CHROME_HEIGHT, h) : 0
+    // Painel lateral aberto: ocupa a esquerda e empurra a página (some em tela cheia).
+    const full = this.win.isFullScreen() || this.htmlFullscreen
+    const left = this.panels && !full ? this.panels.width(w) : 0
+    this.panels?.layout(0, top, left, Math.max(0, h - top))
     const tab = this.tabs?.active
     if (tab?.view) {
-      tab.view.setBounds({ x: 0, y: top, width: w, height: Math.max(0, h - top) })
+      tab.view.setBounds({ x: left, y: top, width: Math.max(0, w - left), height: Math.max(0, h - top) })
       this.tabs.applyZoom(tab)
     }
     this.layoutEdgeLine()
@@ -259,8 +277,17 @@ export class Browser extends EventEmitter {
       adblockOn: s.adblock.enabled,
       adblockSiteOff: !!host && s.adblock.disabledSites.some((p) => hostMatches(host, p)),
       bookmarked: !!active && !!this.db.findBookmark(active.url),
-      fixedBar: this.fixedBar()
+      fixedBar: this.fixedBar(),
+      panels: this.panels.info(),
+      ramMB: this.ramMB,
+      ramLimitMB: s.limiter.enabled ? s.limiter.ramGb * 1024 : 0
     }
+  }
+
+  /** RAM total medida pelo limite (features.ts); a barra mostra o número. */
+  ramMB = 0
+  refreshState(): void {
+    this.scheduleState()
   }
 
   private scheduleState(): void {
@@ -405,7 +432,7 @@ export class Browser extends EventEmitter {
     this.emit('tab-wired', tab, wc)
   }
 
-  private guardNavigation(e: Electron.Event, url: string, wc: WebContents): void {
+  guardNavigation(e: Electron.Event, url: string, wc: WebContents): void {
     const cls = classifyUrl(url)
     const from = wc.getURL()
     if (cls === 'external') {
@@ -789,6 +816,60 @@ export class Browser extends EventEmitter {
     ]).popup({ window: this.win })
   }
 
+  /** Menu Orbita (clique na logo do canto): atalhos, painéis, limite de RAM e "sobre". */
+  appMenu(): void {
+    const s = this.settings.get()
+    const lim = s.limiter
+    Menu.buildFromTemplate([
+      { label: 'Nova aba', accelerator: 'Ctrl+T', click: () => this.run({ type: 'newTab' }) },
+      { label: 'Nova aba anônima', accelerator: 'Ctrl+Shift+N', click: () => this.run({ type: 'incognito' }) },
+      { label: 'Reabrir aba fechada', accelerator: 'Ctrl+Shift+T', click: () => this.run({ type: 'reopenTab' }) },
+      { type: 'separator' },
+      { label: 'Histórico', accelerator: 'Ctrl+H', click: () => this.openInternal('history') },
+      { label: 'Downloads', accelerator: 'Ctrl+J', click: () => this.openInternal('downloads') },
+      { label: 'Favoritos', click: () => this.openInternal('bookmarks') },
+      { label: 'Memória e CPU', click: () => this.openInternal('uso') },
+      { type: 'separator' },
+      { label: 'Painéis laterais', submenu: this.panels.menuItems() },
+      {
+        label: lim.enabled ? `Limite de RAM: ${lim.ramGb} GB` : 'Limite de RAM: desligado',
+        submenu: [
+          { label: 'Desligado', type: 'radio', checked: !lim.enabled, click: () => this.settings.set('limiter.enabled', false) },
+          { type: 'separator' },
+          ...LIMIT_OPTIONS.map((gb) => ({
+            label: `${gb} GB`,
+            type: 'radio' as const,
+            checked: lim.enabled && lim.ramGb === gb,
+            click: () => {
+              this.settings.set('limiter.ramGb', gb)
+              this.settings.set('limiter.enabled', true)
+            }
+          }))
+        ]
+      },
+      { type: 'separator' },
+      { label: 'Localizar na página', accelerator: 'Ctrl+F', click: () => this.run({ type: 'find' }) },
+      { label: 'Imprimir', accelerator: 'Ctrl+P', click: () => this.run({ type: 'print' }) },
+      { label: 'Tela cheia', accelerator: 'F11', click: () => this.run({ type: 'fullscreen' }) },
+      { type: 'separator' },
+      { label: 'Configurações', click: () => this.openInternal('settings') },
+      { label: 'Procurar atualização', click: () => void Promise.resolve(this.callPage('app:checkUpdate')).then((r) => typeof r === 'string' && this.toast(r)) },
+      { label: 'Sobre o Orbita', click: () => void this.about() },
+      { type: 'separator' },
+      { label: 'Sair', click: () => app.quit() }
+    ]).popup({ window: this.win, x: 6, y: 38 })
+  }
+
+  private async about(): Promise<void> {
+    await dialog.showMessageBox(this.win, {
+      type: 'none',
+      title: 'Sobre o Orbita',
+      message: `Orbita ${app.getVersion()}`,
+      detail: `Navegador pessoal leve.\nElectron ${process.versions.electron} · Chromium ${process.versions.chrome}\n\nAtualiza sozinho pelos Releases de Fidelisss07/orbita-releases.`,
+      buttons: ['OK']
+    })
+  }
+
   async clearIncognito(): Promise<void> {
     const ses = this.incognitoSession
     await ses.clearStorageData()
@@ -927,7 +1008,10 @@ export class Browser extends EventEmitter {
     })
     this.onUi('ui:open', (p: P<{ name: 'omnibox' | 'dock' }>) => (p.name === 'omnibox' ? this.openOmnibox() : void this.openDock()))
     this.onUi('ui:hover', () => undefined)
-    this.onUi('ui:page', (p: P<{ name: 'history' | 'bookmarks' | 'downloads' | 'settings' }>) => this.openInternal(p.name))
+    this.onUi('ui:page', (p: P<{ name: 'history' | 'bookmarks' | 'downloads' | 'settings' | 'uso' }>) => this.openInternal(p.name))
+    this.onUi('app:menu', () => this.appMenu())
+    this.onUi('panel:toggle', (p: P<{ id: string }>) => this.panels.toggle(p.id))
+    this.onUi('panel:menu', (p: P<{ id: string }>) => this.panels.menu(p.id))
     this.onUi('ui:topbarFocus', (p: P<{ focused: boolean }>) => {
       this.topbarFocused = p.focused
     })

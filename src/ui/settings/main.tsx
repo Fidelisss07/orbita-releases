@@ -2,7 +2,9 @@
 // A primeira tela é a da ficha; rolando, ficam as configurações detalhadas
 // (orbita://configuracoes/#privacidade leva direto à seção).
 import { useEffect, useState } from 'react'
-import { Cpu, House, Info, Shield, SlidersHorizontal, UserRound } from 'lucide-react'
+import { Cpu, Gauge, House, Info, PanelLeft, Shield, SlidersHorizontal, UserRound } from 'lucide-react'
+import { LIMIT_OPTIONS } from '../../shared/limiter'
+import { PANELS } from '../../shared/panels'
 import { THEME_COLORS, type Settings } from '../../shared/settings'
 import type { SitePermission } from '../../shared/types'
 import { SEARCH_ENGINES } from '../../shared/url'
@@ -52,6 +54,7 @@ function corDe(hex: string): CorTema | null {
 const SECOES = [
   ['geral', 'Geral'],
   ['privacidade', 'Privacidade'],
+  ['paineis', 'Painéis'],
   ['desempenho', 'Desempenho'],
   ['aparencia', 'Aparência'],
   ['avancado', 'Avançado'],
@@ -289,6 +292,38 @@ function Configuracoes() {
           </BotaoPilula>
         </ItemConfig>
         <ItemConfig titulo="Senhas e cartões" dica="O Orbita não guarda senhas nem cartões. Use o Bitwarden (site ou app)." />
+      </GrupoConfig>
+
+      <GrupoConfig id="paineis" icone={PanelLeft} titulo="Painéis laterais">
+        <ItemConfig titulo="Mostrar painéis na barra" dica="Mensageiros e música numa coluna ao lado da página, com o mesmo login das abas. Fechar o painel só esconde: o site continua recebendo mensagens.">
+          <Toggle ligado={s.panels.enabled} rotulo="Mostrar painéis na barra" onChange={(v) => void set('panels.enabled', v)} />
+        </ItemConfig>
+        {s.panels.enabled &&
+          PANELS.map((p) => (
+            <ItemConfig key={p.id} titulo={p.title} dica={p.url.replace(/^https:\/\//, '').replace(/\/$/, '')}>
+              <Toggle
+                ligado={s.panels.shown.includes(p.id)}
+                rotulo={`Mostrar ${p.title}`}
+                onChange={(v) => void set('panels.shown', v ? [...s.panels.shown, p.id] : s.panels.shown.filter((x) => x !== p.id))}
+              />
+            </ItemConfig>
+          ))}
+        {s.panels.enabled && (
+          <ItemConfig titulo="Largura do painel">
+            <Seletor valor={s.panels.width} opcoes={opcoes([360, 420, 520, 640], s.panels.width, (v) => `${v} px`)} rotulo="Largura do painel" onChange={(v) => void set('panels.width', v)} />
+          </ItemConfig>
+        )}
+      </GrupoConfig>
+
+      <GrupoConfig id="limite" icone={Gauge} titulo="Limite de RAM">
+        <ItemConfig titulo="Limitar a memória do navegador" dica="Passando do teto, as abas usadas há mais tempo vão descansar (são recarregadas quando você volta nelas). Abas com som, câmera, fixadas e da lista “nunca dormir” ficam de fora.">
+          <Toggle ligado={s.limiter.enabled} rotulo="Limitar a memória do navegador" onChange={(v) => void set('limiter.enabled', v)} />
+        </ItemConfig>
+        {s.limiter.enabled && (
+          <ItemConfig titulo="Teto">
+            <Seletor valor={s.limiter.ramGb} opcoes={opcoes(LIMIT_OPTIONS, s.limiter.ramGb, (v) => `${v} GB`)} rotulo="Teto de RAM" onChange={(v) => void set('limiter.ramGb', v)} />
+          </ItemConfig>
+        )}
       </GrupoConfig>
 
       <GrupoConfig id="desempenho" icone={Cpu} titulo="Modo descanso detalhado">

@@ -460,3 +460,168 @@
     display: none;
   }
 }
+
+/* ---- Logo (menu Orbita) e painéis laterais, no começo da fileira de abas ---- */
+.nb-marca {
+  flex: none;
+  width: var(--nb-marca);
+  height: var(--nb-marca);
+  margin: 0 var(--e-xs) 0 0;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-nb-aba);
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background var(--a-hover), filter var(--a-hover);
+}
+.nb-marca img {
+  /* o desenho ocupa ~70% da imagem: 36 px de imagem = ~25 px de símbolo */
+  width: 36px;
+  height: 36px;
+  margin: -3px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(var(--c-acento-rgb), 0.55)) brightness(1.15);
+  transition: transform var(--a-hover);
+}
+.nb-marca:hover {
+  background: var(--c-nb-botao-hover);
+}
+.nb-marca:hover img {
+  transform: rotate(-18deg) scale(1.06);
+}
+.nb-paineis {
+  flex: none;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: var(--e-sm);
+  padding-right: var(--e-sm);
+  border-right: var(--b-normal) solid var(--c-nb-separador);
+  -webkit-app-region: no-drag;
+}
+.nb-painel {
+  position: relative;
+  width: var(--nb-painel);
+  height: var(--nb-painel);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-nb-aba);
+  background: transparent;
+  color: var(--c-texto-3);
+  cursor: pointer;
+  transition: background var(--a-hover), color var(--a-hover);
+}
+.nb-painel svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+.nb-painel img {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  opacity: 0.75;
+  filter: saturate(0.7);
+  transition: opacity var(--a-hover), filter var(--a-hover);
+}
+.nb-painel:hover {
+  background: var(--c-nb-botao-hover);
+  color: var(--c-texto);
+}
+.nb-painel:hover img,
+.nb-painel.aberto img {
+  opacity: 1;
+  filter: none;
+}
+/* site carregado em segundo plano: pontinho embaixo */
+.nb-painel.vivo::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--c-texto-3);
+}
+.nb-painel.aberto {
+  background: rgba(var(--c-acento-rgb), 0.14);
+  color: var(--c-acento);
+  box-shadow: inset 0 0 0 var(--b-normal) rgba(var(--c-acento-rgb), 0.35);
+}
+.nb-painel.aberto::after {
+  width: 12px;
+  margin-left: -6px;
+  border-radius: 2px;
+  background: var(--c-acento);
+  box-shadow: var(--g-sutil);
+}
+
+/* ---- Medidor de RAM (abre orbita://uso) ---- */
+.nb-ram {
+  position: relative;
+  flex: none;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-xs);
+  padding: 0 var(--e-sm);
+  border: var(--b-normal) solid transparent;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-texto-2);
+  font-size: var(--nb-texto);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--a-hover), border-color var(--a-hover), color var(--a-hover);
+}
+.nb-ram svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.9;
+  color: var(--c-acento);
+}
+.nb-ram:hover {
+  border-color: rgba(var(--c-acento-rgb), 0.4);
+  background: var(--c-nb-botao-hover);
+  color: var(--c-texto);
+}
+.nb-ram-barra {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--c-nb-separador);
+  overflow: hidden;
+}
+.nb-ram-barra > span {
+  display: block;
+  height: 100%;
+  background: var(--c-acento);
+  transition: width 600ms ease;
+}
+.nb-ram.alerta svg,
+.nb-ram.alerta {
+  color: var(--c-nb-ram-alerta);
+}
+.nb-ram.alerta .nb-ram-barra > span {
+  background: var(--c-nb-ram-alerta);
+}
+.nb-ram.cheio svg,
+.nb-ram.cheio {
+  color: var(--c-perigo);
+}
+.nb-ram.cheio .nb-ram-barra > span {
+  background: var(--c-perigo);
+}

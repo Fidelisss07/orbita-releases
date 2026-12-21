@@ -5,21 +5,30 @@ import { AnimatePresence, motion, Reorder } from 'framer-motion'
 import {
   ArrowLeft,
   ArrowRight,
+  AtSign,
   Bookmark,
+  Camera,
   Clock,
   Copy,
   Download,
+  Gauge,
   Globe,
+  Headphones,
   Layers,
   LockKeyhole,
+  MessageCircle,
+  MessagesSquare,
   Minus,
+  Music,
   Pin,
   Plus,
   RotateCw,
+  Send,
   Settings,
   Shield,
   ShieldAlert,
   ShieldOff,
+  Sparkles,
   Square,
   Star,
   TriangleAlert,
@@ -29,6 +38,7 @@ import {
   X
 } from 'lucide-react'
 import { Favicon, type Seguranca } from './common'
+import { ASSETS } from './assets'
 import { EASE } from './motion'
 
 /** Mesmos valores de --nb-aba-larg e --nb-aba-min (o Framer precisa de número para animar). */
@@ -48,7 +58,32 @@ export interface AbaBarra {
   anonima?: boolean
 }
 
-export type PaginaBarra = 'history' | 'bookmarks' | 'downloads' | 'settings'
+export type PaginaBarra = 'history' | 'bookmarks' | 'downloads' | 'settings' | 'uso'
+
+export interface PainelBarra {
+  id: string
+  titulo: string
+  favicon?: string
+  aberto?: boolean
+  carregado?: boolean
+}
+
+/** Ícone (Lucide) de cada painel até o site mandar o próprio ícone. */
+const ICONE_PAINEL: Record<string, typeof MessageCircle> = {
+  whatsapp: MessageCircle,
+  telegram: Send,
+  discord: Headphones,
+  spotify: Music,
+  instagram: Camera,
+  messenger: MessagesSquare,
+  x: AtSign,
+  chatgpt: Sparkles
+}
+
+/** "850 MB" ou "1,2 GB". */
+export function formatarRam(mb: number): string {
+  return mb < 1024 ? `${Math.round(mb)} MB` : `${(mb / 1024).toFixed(1).replace('.', ',')} GB`
+}
 
 export interface AcoesBarraNavegador {
   ativar?: (id: number) => void
@@ -72,6 +107,10 @@ export interface AcoesBarraNavegador {
   minimizar?: () => void
   maximizar?: () => void
   fecharJanela?: () => void
+  /** Clique na logo: menu Orbita. */
+  menuOrbita?: () => void
+  painel?: (id: string) => void
+  painelMenu?: (id: string) => void
 }
 
 export interface BarraNavegadorProps {
@@ -94,7 +133,49 @@ export interface BarraNavegadorProps {
   maximizado?: boolean
   /** A barra de endereço está aberta por cima do campo: esconde o texto parado. */
   editando?: boolean
+  paineis?: PainelBarra[]
+  /** RAM do navegador inteiro (MB); 0 esconde o medidor. */
+  ramMB?: number
+  /** Teto do limite de RAM (MB); 0 = desligado. */
+  ramLimiteMB?: number
   acoes?: AcoesBarraNavegador
+}
+
+function BotaoPainel({ p, acoes }: { p: PainelBarra; acoes: AcoesBarraNavegador }) {
+  const Icone = ICONE_PAINEL[p.id] ?? Globe
+  const [erro, setErro] = useState(false)
+  return (
+    <button
+      className={`nb-painel ${p.aberto ? 'aberto' : ''} ${p.carregado ? 'vivo' : ''}`}
+      aria-label={p.titulo}
+      aria-pressed={!!p.aberto}
+      title={`${p.titulo} (clique direito: opções)`}
+      onClick={() => acoes.painel?.(p.id)}
+      onContextMenu={(e) => {
+        e.preventDefault()
+        acoes.painelMenu?.(p.id)
+      }}
+    >
+      {p.favicon && !erro ? <img src={p.favicon} alt="" onError={() => setErro(true)} /> : <Icone />}
+    </button>
+  )
+}
+
+function MedidorRam({ mb, limite, onClick }: { mb: number; limite: number; onClick?: () => void }) {
+  const frac = limite > 0 ? Math.min(1, mb / limite) : 0
+  const nivel = limite > 0 && frac >= 0.95 ? 'cheio' : limite > 0 && frac >= 0.8 ? 'alerta' : ''
+  const dica = limite > 0 ? `Orbita usando ${formatarRam(mb)} de ${formatarRam(limite)} (limite de RAM ligado). Clique para ver detalhes` : `Orbita usando ${formatarRam(mb)} de RAM. Clique para ver detalhes`
+  return (
+    <button className={`nb-ram ${nivel}`} onClick={onClick} title={dica} aria-label={dica}>
+      <Gauge />
+      <span className="nb-ram-num">{formatarRam(mb)}</span>
+      {limite > 0 && (
+        <span className="nb-ram-barra" aria-hidden="true">
+          <span style={{ width: `${Math.round(frac * 100)}%` }} />
+        </span>
+      )}
+    </button>
+  )
 }
 
 /** Separa o site do resto do endereço, para destacar o site (como nos outros navegadores). */
@@ -225,6 +306,16 @@ export function BarraNavegador(p: BarraNavegadorProps) {
   return (
     <div className={`nb ${p.anonima ? 'anonima' : ''}`}>
       <div className="nb-abas" onDoubleClick={(e) => e.target === e.currentTarget && a.maximizar?.()}>
+        <button className="nb-marca" aria-label="Menu Orbita" title="Menu Orbita" onClick={a.menuOrbita}>
+          <img src={ASSETS.logoSimbolo} alt="" draggable={false} />
+        </button>
+        {!!p.paineis?.length && (
+          <div className="nb-paineis" role="toolbar" aria-label="Painéis laterais">
+            {p.paineis.map((x) => (
+              <BotaoPainel key={x.id} p={x} acoes={a} />
+            ))}
+          </div>
+        )}
         <Reorder.Group as="div" axis="x" values={ordem.vista} onReorder={ordem.mudar} className="nb-lista" role="tablist" aria-label="Abas abertas">
           <AnimatePresence initial={false}>
             {ordem.vista.map((id) => {
@@ -310,6 +401,8 @@ export function BarraNavegador(p: BarraNavegadorProps) {
             {!p.bloqueioDesligado && <span>{p.bloqueados ?? 0}</span>}
           </button>
         )}
+
+        {!!p.ramMB && <MedidorRam mb={p.ramMB} limite={p.ramLimiteMB ?? 0} onClick={() => a.pagina?.('uso')} />}
 
         <span className="nb-sep" />
         <Botao rotulo="Roda de abas (Ctrl+E)" onClick={a.roda}>

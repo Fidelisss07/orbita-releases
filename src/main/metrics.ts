@@ -23,6 +23,7 @@ export class Metrics {
       }
     }
     const overlayPid = this.browser.overlay.pid()
+    for (const [pid, name] of this.browser.panels.pids()) labels.set(pid, [...(labels.get(pid) ?? []), name])
     const processes = app.getAppMetrics().map((m) => ({
       pid: m.pid,
       type: m.type,

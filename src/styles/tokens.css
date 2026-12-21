@@ -140,6 +140,9 @@
   --c-nb-botao-hover: rgba(var(--c-acento-rgb), 0.1);
   --c-nb-fechar-janela: #e81123;
   --c-nb-separador: #18293a;
+  --nb-marca: 30px;
+  --nb-painel: 30px;
+  --c-nb-ram-alerta: #ffb547;
   --c-toggle-on: #00b9e3;
   --t-menu: 22px;
   --t-titulo-secao: 26px;

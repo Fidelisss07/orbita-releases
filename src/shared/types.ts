@@ -35,6 +35,20 @@ export interface BrowserState {
   bookmarked: boolean
   /** Barra do topo fixa (sempre visível, a página começa abaixo dela). */
   fixedBar: boolean
+  /** Painéis laterais que aparecem na barra. */
+  panels: PanelInfo[]
+  /** RAM usada pelo navegador inteiro (MB), medida a cada poucos segundos. */
+  ramMB: number
+  /** Teto do limite de RAM em MB (0 = desligado). */
+  ramLimitMB: number
+}
+
+export interface PanelInfo {
+  id: string
+  title: string
+  favicon?: string
+  open: boolean
+  loaded: boolean
 }
 
 export interface Suggestion {

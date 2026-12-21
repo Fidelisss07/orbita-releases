@@ -529,3 +529,34 @@ Segunda rodada do Orbita (mesmo roteiro): 1.074 MB / 4,9% aberto, 507 MB / 0,1% 
 - No repositório privado o workflow só roda à mão e não publica.
 - O Release `instalador-v0.1.0` que ficou no repositório privado (da tentativa anterior) pode ser apagado.
 - Ficam públicos também `design/` e `assets/`, incluindo os exemplos de histórico das fichas.
+
+## 2026-12-21 — Versão 0.2.0: logo, menu Orbita, painéis laterais e limite de RAM
+
+- **Logo**: o ícone do app (`build/icon.ico` e `icon.png`) agora vem de `assets/logo/icone-app.png` (antes era um
+  ícone provisório desenhado à mão). Na barra, a logo (`logo-simbolo.png`) fica no canto esquerdo da fileira de abas e
+  abre o **menu Orbita** (menu nativo): abas, páginas, painéis, limite de RAM, localizar, imprimir, tela cheia,
+  configurações, procurar atualização, sobre e sair. A imagem tem ~30% de margem, então é mostrada em 36 px para o
+  símbolo ficar com ~25 px.
+- **Painéis laterais** (como os mensageiros do Opera GX): WhatsApp, Telegram, Discord e Spotify por padrão; Instagram,
+  Messenger, X e ChatGPT opcionais. Catálogo fixo em `src/shared/panels.ts`: só esses endereços viram painel.
+  - Os botões ficam na fileira de abas, ao lado da logo, e não numa coluna própria: uma coluna exigiria mais uma view
+    de interface (mais um processo, ~30 MB) só para desenhar ícones.
+  - O painel é uma view à esquerda que empurra a página (não fica por cima). Mesma sessão das abas (login
+    compartilhado), sandbox, sem Node, navegação vigiada; `window.open` vira aba nova.
+  - Fechar só esconde: o site continua vivo para receber mensagens. "Descarregar" no clique direito libera a memória.
+  - Ícones: Lucide até o site mandar o favicon, que fica guardado no banco.
+  - Pedidos de permissão do painel (ex.: notificações do WhatsApp) passam pelo mesmo aviso das abas.
+- **Limite de RAM** (como o GX Control): desligado por padrão; teto de 2 a 16 GB no menu Orbita ou nas
+  configurações. A cada 5 s (30 s com a janela escondida) soma a RAM de todos os processos (`getAppMetrics`); passando
+  do teto, descarta até 2 abas por vez, das usadas há mais tempo, nunca a ativa nem as exceções do modo descanso. Avisa
+  uma vez por episódio. É um teto "macio": o GX também tem um modo rígido, que aqui não existe (o Electron não limita a
+  memória de um processo).
+- **Medidor de RAM** na barra (abre `orbita://uso`); com o limite ligado mostra uma barrinha de quanto do teto foi usado
+  e muda de cor a partir de 80%.
+- **User-agent** igual ao do Chrome da mesma versão (sem "Electron/…" e "orbita/…"): sem isso o WhatsApp Web recusa o
+  navegador.
+- **Tema escuro do sistema** (`nativeTheme.themeSource = 'dark'`) para menus nativos, diálogos e barras de rolagem
+  combinarem com o app. Efeito colateral: sites que seguem o tema do sistema abrem no modo escuro. No Linux de testes o
+  menu continua claro (tema do GTK); no Windows não foi conferido.
+- Não testado com os sites de verdade nos painéis (os testes usam páginas locais): login no WhatsApp/Discord dentro do
+  painel precisa ser conferido no Windows.

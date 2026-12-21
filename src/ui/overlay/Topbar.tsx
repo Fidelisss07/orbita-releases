@@ -46,6 +46,9 @@ export function Topbar() {
         favoritado={web ? state.bookmarked : undefined}
         maximizado={state.maximized}
         editando={editando}
+        paineis={state.panels.map((x) => ({ id: x.id, titulo: x.title, favicon: x.favicon, aberto: x.open, carregado: x.loaded }))}
+        ramMB={state.ramMB}
+        ramLimiteMB={state.ramLimitMB}
         acoes={{
           ativar: (id) => id !== state.activeId && void invoke('tabs:activate', { id }),
           fechar: (id) => void invoke('tabs:close', { id }),
@@ -65,7 +68,10 @@ export function Topbar() {
           anonima: () => void invoke('tabs:new', { incognito: true }),
           minimizar: () => void invoke('win:minimize'),
           maximizar: () => void invoke('win:maximize'),
-          fecharJanela: () => void invoke('win:close')
+          fecharJanela: () => void invoke('win:close'),
+          menuOrbita: () => void invoke('app:menu'),
+          painel: (id) => void invoke('panel:toggle', { id }),
+          painelMenu: (id) => void invoke('panel:menu', { id })
         }}
       />
     </div>

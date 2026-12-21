@@ -22,6 +22,10 @@ export interface Settings {
   blockAutoplay: boolean
   blockPopups: boolean
   theme: { accent: string }
+  /** Painéis laterais (mensageiros e música): quais aparecem na barra e a largura do painel. */
+  panels: { enabled: boolean; shown: string[]; width: number }
+  /** Limite de RAM: acima de ramGb, abas antigas em segundo plano vão descansar (descartadas). */
+  limiter: { enabled: boolean; ramGb: number }
   onboardingDone: boolean
   shortcutsOnNewTab: { title: string; url: string }[]
 }
@@ -47,6 +51,8 @@ export const DEFAULT_SETTINGS: Settings = {
   blockAutoplay: true,
   blockPopups: true,
   theme: { accent: '#00e5ff' },
+  panels: { enabled: true, shown: ['whatsapp', 'telegram', 'discord', 'spotify'], width: 420 },
+  limiter: { enabled: false, ramGb: 4 },
   onboardingDone: false,
   shortcutsOnNewTab: [
     { title: 'DuckDuckGo', url: 'https://duckduckgo.com' },

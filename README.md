@@ -55,6 +55,14 @@ Para soltar uma versão nova:
 Para gerar o instalador sem publicar, rode `npm run dist` num Windows (o Wine da máquina de testes
 não funciona) ou dispare o workflow à mão na aba Actions.
 
+## Recursos estilo Opera GX
+
+- **Menu Orbita**: clique na logo no canto da fileira de abas.
+- **Painéis laterais**: WhatsApp, Telegram, Discord e Spotify ao lado da página (escolha outros em Configurações →
+  Painéis). Clique direito num painel: recarregar, abrir numa aba, descarregar, largura.
+- **Limite de RAM**: menu Orbita → Limite de RAM. Acima do teto, abas antigas vão descansar.
+- **Medidor de RAM** na barra; clique para ver os processos em `orbita://uso`.
+
 ## Perfis
 
 Configurações → Perfis e sistema cria perfis com dados separados. Também dá para abrir um perfil

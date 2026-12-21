@@ -1,6 +1,6 @@
 {
   "name": "orbita",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Orbita — navegador pessoal leve em Electron",
   "main": "out/main/index.js",
   "private": true,

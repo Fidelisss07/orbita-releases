@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, nativeTheme } from 'electron'
 import path from 'node:path'
 import { Browser } from './browser'
 import { Database } from './db/Database'
@@ -17,6 +17,10 @@ if (!app.isPackaged && process.env.ORBITA_USER_DATA) {
 app.commandLine.appendSwitch('lang', 'pt-BR')
 // Nos testes automáticos: câmera e microfone falsos.
 if (!app.isPackaged && process.env.ORBITA_TEST_SCRIPT) app.commandLine.appendSwitch('use-fake-device-for-media-stream')
+
+// Sites como o WhatsApp Web recusam navegadores que se anunciam como "Electron": o user-agent fica igual
+// ao do Chrome da mesma versão (sem os nomes Electron e orbita).
+app.userAgentFallback = app.userAgentFallback.replace(/ (Electron|orbita)\/\S+/gi, '')
 
 registerSchemes()
 
@@ -46,6 +50,8 @@ if (!app.requestSingleInstanceLock()) {
   })
 
   app.whenReady().then(() => {
+    // Menus nativos, caixas de diálogo e barras de rolagem escuros, combinando com o resto do app.
+    nativeTheme.themeSource = 'dark'
     browser = new Browser(db, settings)
     const features = setupFeatures(browser)
     setupSystem(browser, profile)

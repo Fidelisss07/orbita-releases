@@ -6,6 +6,7 @@ import { Permissions } from './permissions'
 import { Adblock } from './adblock/Adblock'
 import { RestMode } from './rest/RestMode'
 import { Metrics } from './metrics'
+import { pickToDiscard } from '../shared/limiter'
 import { hostOf } from '../shared/url'
 
 /** Caminhos de configuração que as páginas internas podem mudar. */
@@ -30,6 +31,11 @@ const SETTABLE = new Set([
   'blockAutoplay',
   'blockPopups',
   'theme.accent',
+  'panels.enabled',
+  'panels.shown',
+  'panels.width',
+  'limiter.enabled',
+  'limiter.ramGb',
   'onboardingDone',
   'shortcutsOnNewTab'
 ])
@@ -162,6 +168,63 @@ export function setupFeatures(browser: Browser): Features {
   browser.onPage('metrics:save', (p: { label: string }) => metrics.save(p.label))
   browser.onPage('metrics:history', () => metrics.history())
   browser.onPage('metrics:clear', () => metrics.clear())
+
+  // Limite de RAM (como o GX Control) e o número de RAM na barra. Mede a cada 5 s com a janela à vista e a
+  // cada 30 s escondida (o limite também vale com a janela minimizada).
+  let warned = false
+  const measure = () => {
+    const used = Math.round(app.getAppMetrics().reduce((a, m) => a + m.memory.workingSetSize, 0) / 1024)
+    if (Math.abs(used - browser.ramMB) >= 5) {
+      browser.ramMB = used
+      browser.refreshState()
+    }
+    const s = settings.get()
+    const ids = pickToDiscard(
+      browser.tabs.tabs.map((t) => ({
+        id: t.id,
+        lastActiveAt: t.lastActiveAt,
+        active: t.id === browser.tabs.activeId,
+        life: t.life,
+        pinned: t.pinned,
+        audible: t.audible,
+        usesMedia: t.usesMedia,
+        downloading: t.downloading > 0,
+        loading: t.loading,
+        host: hostOf(t.url),
+        backgroundSince: t.hiddenSince || t.lastActiveAt
+      })),
+      used,
+      s.limiter,
+      s.rest
+    )
+    for (const id of ids) {
+      const tab = browser.tabs.get(id)
+      if (tab) rest.discard(tab)
+    }
+    if (ids.length && !warned) {
+      warned = true
+      browser.toast(`Limite de RAM de ${s.limiter.ramGb} GB: abas antigas foram descansar`)
+    }
+    if (!ids.length && used < s.limiter.ramGb * 1024 * 0.9) warned = false
+  }
+  let ramTimer: NodeJS.Timeout | null = null
+  const schedule = () => {
+    if (ramTimer) clearTimeout(ramTimer)
+    const visible = browser.win.isVisible() && !browser.win.isMinimized()
+    ramTimer = setTimeout(() => {
+      try {
+        measure()
+      } finally {
+        schedule()
+      }
+    }, visible ? 5000 : 30_000)
+    ramTimer.unref()
+  }
+  if (!process.env.ORBITA_TEST_SCRIPT || process.env.ORBITA_TEST_RAM) schedule()
+  browser.onPage('limiter:measure', () => {
+    measure()
+    return browser.ramMB
+  })
 
   return { downloads, permissions, adblock, rest, metrics }
 }
