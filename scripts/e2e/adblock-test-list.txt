@@ -1,0 +1,4 @@
+! Lista de teste do roteiro da Fase 4 (sem internet)
+/anuncio.js$script
+/rastreador.gif$image
+##.banner-anuncio

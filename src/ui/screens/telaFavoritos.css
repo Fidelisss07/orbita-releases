@@ -1,0 +1,69 @@
+/* Favoritos: usa a tabela da ficha 08, com três ações por linha. */
+.t08-linha.tfav-linha {
+  grid-template-columns: 3.8% 34% 1fr 4.4% 4.4% 4.4%;
+}
+.tfav-pasta {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--c-acento);
+}
+.tfav-pasta svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.7;
+}
+.tfav-excluir:hover {
+  color: var(--c-perigo);
+}
+.tfav-caminho {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-sm);
+  font-size: var(--t-menu);
+  color: var(--c-texto-2);
+}
+.tfav-caminho span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-sm);
+}
+.tfav-caminho button {
+  padding: var(--e-xs) var(--e-md);
+  border: 0;
+  border-radius: var(--r-pequeno);
+  background: transparent;
+  color: var(--c-texto-2);
+  cursor: pointer;
+}
+.tfav-caminho button:hover {
+  color: var(--c-texto);
+}
+.tfav-caminho button.atual {
+  color: var(--c-acento);
+  background: rgba(var(--c-acento-rgb), 0.1);
+}
+.tfav-vazio {
+  margin-top: var(--e-sm);
+}
+.tfav-editor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-md);
+  margin: 0 1.4%;
+  padding: var(--e-md) 0;
+}
+.tfav-editor + .t08-linha,
+.t08-linha + .tfav-editor {
+  border-top: var(--b-normal) solid var(--c-divisor);
+}
+.tfav-editor .orb-campo {
+  flex: 1;
+  min-width: 12vw;
+}
+.tfav-editor .orb-campo.mono {
+  flex: 2;
+}

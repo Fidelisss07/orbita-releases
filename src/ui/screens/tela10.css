@@ -1,0 +1,82 @@
+/* Tela 10 — aba anônima. Posições em % da janela (ficha 10). */
+.t10 {
+  background-color: var(--c-fundo-anonimo);
+  background-size: cover;
+  background-position: center;
+}
+.t10-ilustracao {
+  position: absolute;
+  /* o PNG tem margem transparente: a área visível fica em x 40,9%, y 17,8%, 18,4% × 24,7% */
+  left: 32%;
+  top: 7.4%;
+  width: 36%;
+  height: 46%;
+  object-fit: contain;
+}
+.t10-titulo {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 44.2%;
+  margin: 0;
+  text-align: center;
+  font-size: var(--t-titulo-anonimo);
+  font-weight: var(--fw-titulo);
+  color: var(--c-texto);
+}
+.t10-texto {
+  position: absolute;
+  left: 32.8%;
+  width: 34.4%;
+  top: 51.5%;
+  margin: 0;
+  text-align: center;
+  font-size: var(--t-titulo-cartao);
+  line-height: 1.45;
+  color: var(--c-anon-texto-2);
+}
+.t10-busca {
+  position: absolute;
+  left: 22.8%;
+  top: 64%;
+  width: 54.4%;
+  height: 7.6%;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  padding: 0 var(--e-xl) 0 2.4%;
+  border-radius: var(--r-campo-grande);
+  background: var(--grad-anon-busca);
+  border: var(--b-ativo) solid var(--c-magenta);
+  box-shadow: var(--g-magenta-medio), inset 0 0 18px rgba(var(--c-magenta-rgb), 0.12);
+}
+.t10-busca svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.8;
+}
+.t10-busca input {
+  flex: 1;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-medio);
+}
+.t10-busca input::placeholder {
+  color: var(--c-anon-texto-2);
+}
+/* aviso curto abaixo da busca (o que continua guardado) — só no app, não está na ficha */
+.t10-nota {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 75%;
+  margin: 0;
+  text-align: center;
+  font-size: var(--t-pequeno);
+  line-height: 1.5;
+  color: var(--c-anon-texto-2);
+  opacity: 0.8;
+}

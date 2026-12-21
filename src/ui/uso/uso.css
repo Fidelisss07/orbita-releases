@@ -1,0 +1,129 @@
+/* orbita://uso na moldura das páginas internas. Posições em % da janela, como as fichas 08/09. */
+.uso-fluxo {
+  position: absolute;
+  left: 19.2%;
+  right: 1.8%;
+  top: 13.6%;
+  display: flex;
+  flex-direction: column;
+  gap: 3vh;
+}
+.uso-blocos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--e-lg);
+}
+.uso-bloco {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--e-md);
+  row-gap: var(--e-xs);
+  align-items: center;
+  padding: var(--e-lg) var(--e-xl);
+  border-radius: var(--r-painel);
+  background: var(--c-int-cartao);
+  border: var(--b-normal) solid var(--c-int-cartao-borda);
+  box-shadow: var(--g-sutil);
+}
+.uso-bloco svg {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+  color: var(--c-acento);
+  stroke-width: 1.6;
+}
+.uso-bloco span {
+  font-size: var(--t-pequeno);
+  color: var(--c-texto-2);
+}
+.uso-bloco b {
+  font-size: var(--t-titulo-cartao);
+  font-weight: var(--fw-titulo);
+  color: var(--c-texto);
+}
+.uso-bloco b small {
+  font-size: var(--t-pequeno);
+  font-weight: var(--fw-normal);
+  color: var(--c-texto-2);
+}
+.uso-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-md);
+  padding: var(--e-lg) var(--e-xl) var(--e-xl);
+  border-radius: var(--r-painel);
+  background: var(--c-int-cartao);
+  border: var(--b-normal) solid var(--c-int-cartao-borda);
+}
+.uso-dica {
+  margin: 0;
+  max-width: 90ch;
+  font-size: var(--t-pequeno);
+  line-height: 1.5;
+  color: var(--c-texto-2);
+}
+.uso-registrar {
+  display: flex;
+  gap: var(--e-md);
+  align-items: center;
+  width: 100%;
+}
+.uso-registrar input {
+  flex: 0 1 520px;
+  height: 5.5vh;
+  min-height: 40px;
+  padding: 0 var(--e-xl);
+  border-radius: var(--r-pill);
+  background: var(--c-int-campo);
+  border: var(--b-normal) solid var(--c-int-campo-borda);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-menu);
+  outline: none;
+}
+.uso-registrar input:focus {
+  border-color: var(--c-acento);
+}
+.uso-tabela {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: var(--r-pequeno);
+  background: var(--c-int-tabela);
+  border: var(--b-normal) solid var(--c-int-tabela-borda);
+  font-size: var(--t-pequeno);
+}
+.uso-tabela th {
+  text-align: left;
+  padding: var(--e-md) var(--e-lg);
+  font-weight: var(--fw-medio);
+  color: var(--c-texto-2);
+  border-bottom: var(--b-normal) solid var(--c-int-tabela-borda);
+}
+.uso-tabela td {
+  padding: var(--e-sm) var(--e-lg);
+  border-top: var(--b-normal) solid var(--c-int-linha-borda);
+  color: var(--c-texto);
+  font-variant-numeric: tabular-nums;
+}
+.uso-tabela tbody tr:first-child td {
+  border-top: 0;
+}
+.uso-corta {
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* o título de seção das fichas é posicionado em %; aqui ele segue o fluxo do cartão */
+.uso-cartao .orb-int-secao {
+  position: relative;
+}
+.uso-bloco span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

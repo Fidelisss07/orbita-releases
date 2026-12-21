@@ -1,0 +1,77 @@
+{
+  "origem": "Estimativas visuais aproximadas dos dez mockups originais. Todos os valores numéricos são aproximados e referem-se à janela-base 1920 × 1080.",
+  "cores": {
+    "fundo": "#050B13",
+    "fundo_nova_aba": "#050D18",
+    "fundo_anonimo": "#08040B",
+    "painel": "#0D1723",
+    "painel_ativo": "#0A2532",
+    "painel_anonimo": "#1A0C1B",
+    "borda": "#25465A",
+    "borda_sutil": "#182C3B",
+    "texto": "#F2F5FA",
+    "texto_secundario": "#B0BECE",
+    "texto_desabilitado": "#747F90",
+    "acento_ciano": "#00DFF5",
+    "acento_magenta": "#FF42C8",
+    "sucesso": "#00DDB0",
+    "perigo": "#ED334B",
+    "nota": "Sucesso corresponde ao ponto de atualização das listas na tela 06. Perigo é aproximado do vermelho visível no arquivo PDF da tela 09; estado de perigo de controles não identificado."
+  },
+  "fontes": {
+    "ui": "não identificada",
+    "monoespacada": "não identificada",
+    "observacao": "UI sem serifa geométrica; relógio de peso muito fino; endereços da barra superior e histórico com aparência monoespaçada. As fontes exatas não são verificáveis em imagens raster."
+  },
+  "tamanhos_texto_px": {
+    "microtexto": 14,
+    "legenda": 16,
+    "corpo": 20,
+    "campo_endereco": 21,
+    "titulo_cartao": 26,
+    "titulo_pagina": 32,
+    "titulo_anonimo": 44,
+    "titulo_hero_site": 76,
+    "relogio": 136
+  },
+  "raios_canto_px": {
+    "pequeno": 10,
+    "cartao_artigo": 16,
+    "painel": 22,
+    "cartao_aba": 28,
+    "barra_topo": 32,
+    "campo_busca_grande": 46,
+    "pill": 999
+  },
+  "espacamentos_px": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48,
+    "respiro": 64,
+    "margem_interna_pagina": 40,
+    "gap_cartoes_abas": 24
+  },
+  "bordas_px": {
+    "normal": 1,
+    "ativo": 2,
+    "seletor_ativo": 4
+  },
+  "desfoque": {
+    "vidro_px": 18,
+    "roda_abas_px": 5,
+    "barra_endereco_px": 7,
+    "ctrl_tab_px": 16,
+    "overlay_opacidade": 0.45,
+    "nota": "Aproximado visualmente; raio e opacidade reais não são identificáveis no PNG."
+  },
+  "brilho": {
+    "sutil": { "raio_px": 10, "opacidade": 0.22 },
+    "medio": { "raio_px": 18, "opacidade": 0.42 },
+    "forte": { "raio_px": 32, "opacidade": 0.65 },
+    "cores": ["#00DFF5", "#FF42C8"],
+    "nota": "Usar magenta apenas para atmosfera do modo anônimo; outras cores observadas em favicons e amostras de tema não são acentos principais."
+  }
+}

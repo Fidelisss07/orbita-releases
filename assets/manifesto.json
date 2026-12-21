@@ -1,0 +1,185 @@
+[
+  {
+    "arquivo": "assets/logo/logo-simbolo.png",
+    "tipo": "logo",
+    "telas": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "largura": 1024,
+    "altura": 1024,
+    "transparente": true,
+    "descricao": "Símbolo orbital ciano isolado, sem texto. Marca global."
+  },
+  {
+    "arquivo": "assets/logo/icone-app.png",
+    "tipo": "logo",
+    "telas": [],
+    "largura": 1024,
+    "altura": 1024,
+    "transparente": true,
+    "descricao": "Símbolo Orbita em quadrado escuro arredondado; fonte para o ícone do Windows."
+  },
+  {
+    "arquivo": "assets/fundos/bg-nova-aba.png",
+    "tipo": "fundo",
+    "telas": [
+      5
+    ],
+    "largura": 1920,
+    "altura": 1080,
+    "transparente": false,
+    "descricao": "Ondas escuras de brilho ciano no canto superior esquerdo e inferior direito, centro limpo."
+  },
+  {
+    "arquivo": "assets/fundos/bg-paginas-internas.png",
+    "tipo": "fundo",
+    "telas": [
+      6,
+      8,
+      9
+    ],
+    "largura": 1920,
+    "altura": 1080,
+    "transparente": false,
+    "descricao": "Curvas escuras de baixa intensidade sobre preto azulado, para leitura."
+  },
+  {
+    "arquivo": "assets/fundos/bg-anonima.png",
+    "tipo": "fundo",
+    "telas": [
+      10
+    ],
+    "largura": 1920,
+    "altura": 1080,
+    "transparente": false,
+    "descricao": "Wallpaper preto com ondas neon magenta e centro escuro."
+  },
+  {
+    "arquivo": "assets/icones/icone-anonimo.png",
+    "tipo": "icone",
+    "telas": [
+      10
+    ],
+    "largura": 1024,
+    "altura": 1024,
+    "transparente": true,
+    "descricao": "Ilustração de máscara magenta sobre três cartões de vidro, sem texto."
+  },
+  {
+    "arquivo": "assets/placeholders/miniatura-padrao.png",
+    "tipo": "placeholder",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Prévia padrão escura com símbolo Orbita em contraste muito baixo."
+  },
+  {
+    "arquivo": "assets/demo/miniaturas/demo-01.png",
+    "tipo": "demo",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Blog fictício de tecnologia; exclusivamente para testes, sem marcas reais ou texto legível."
+  },
+  {
+    "arquivo": "assets/demo/miniaturas/demo-02.png",
+    "tipo": "demo",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Painel de código fictício; exclusivamente para testes, sem marcas reais ou texto legível."
+  },
+  {
+    "arquivo": "assets/demo/miniaturas/demo-03.png",
+    "tipo": "demo",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Página de vídeo fictícia; exclusivamente para testes, sem marcas reais ou texto legível."
+  },
+  {
+    "arquivo": "assets/demo/miniaturas/demo-04.png",
+    "tipo": "demo",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Galeria de arte fictícia; exclusivamente para testes, sem marcas reais ou texto legível."
+  },
+  {
+    "arquivo": "assets/demo/miniaturas/demo-05.png",
+    "tipo": "demo",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Documentação técnica fictícia; exclusivamente para testes, sem marcas reais ou texto legível."
+  },
+  {
+    "arquivo": "assets/demo/miniaturas/demo-06.png",
+    "tipo": "demo",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Loja de produtos fictícia; exclusivamente para testes, sem marcas reais ou texto legível."
+  },
+  {
+    "arquivo": "assets/demo/miniaturas/demo-07.png",
+    "tipo": "demo",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Mapa urbano fictício; exclusivamente para testes, sem marcas reais ou texto legível."
+  },
+  {
+    "arquivo": "assets/demo/miniaturas/demo-08.png",
+    "tipo": "demo",
+    "telas": [
+      3,
+      4
+    ],
+    "largura": 1280,
+    "altura": 800,
+    "transparente": false,
+    "descricao": "Página de chat fictícia; exclusivamente para testes, sem marcas reais ou texto legível."
+  }
+]

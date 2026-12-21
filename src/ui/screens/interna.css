@@ -1,0 +1,476 @@
+/* Moldura das páginas internas. Posições em % da janela (fichas 06, 08, 09). */
+.orb-int {
+  background-color: var(--c-fundo);
+  background-size: cover;
+  background-position: center;
+}
+.orb-int-marca {
+  position: absolute;
+  left: 2%;
+  top: 3%;
+  height: 7%;
+  font-size: var(--t-titulo-pagina);
+}
+.orb-int-marca .orb-marca-img {
+  width: 80px;
+  height: 80px;
+}
+.orb-int-lateral {
+  position: absolute;
+  left: 2%;
+  top: 13%;
+  width: 14.7%;
+  height: 79%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-menu);
+  background: var(--c-int-painel);
+  border: var(--b-normal) solid var(--c-int-painel-borda);
+  backdrop-filter: blur(var(--d-vidro));
+}
+.orb-int-item {
+  height: 7vh;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  padding: 0 var(--e-lg);
+  border: var(--b-ativo) solid transparent;
+  border-radius: var(--r-menu);
+  color: var(--c-texto);
+  text-decoration: none;
+  font-size: var(--t-menu);
+  transition: background var(--a-hover), border-color var(--a-hover);
+}
+.orb-int-item svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.6;
+  color: var(--c-texto-2);
+}
+.orb-int-item:hover {
+  background: rgba(var(--c-acento-rgb), 0.06);
+}
+.orb-int-item.ativo {
+  margin: calc(-1 * var(--b-normal));
+  background: var(--c-int-ativo);
+  border-color: var(--c-int-ativo-borda);
+  box-shadow: var(--g-forte), var(--g-interno);
+}
+.orb-int-item.ativo svg {
+  color: var(--c-texto);
+}
+
+.orb-int-cab {
+  position: absolute;
+  left: 19.2%;
+  right: 1.8%;
+  top: 3%;
+  height: 7%;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+}
+.orb-int-cab-ico {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  border: var(--b-normal) solid var(--c-int-icone-borda);
+  background: var(--c-int-painel);
+  color: var(--c-acento);
+  box-shadow: var(--g-sutil);
+}
+.orb-int-cab-ico svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.8;
+}
+.orb-int-cab h1 {
+  margin: 0;
+  font-size: var(--t-titulo-pagina);
+  font-weight: var(--fw-titulo);
+}
+.orb-int-cab p {
+  margin: var(--e-xs) 0 0;
+  font-size: var(--t-corpo);
+  color: var(--c-texto-2);
+}
+.orb-int-acao {
+  margin-left: auto;
+  height: 5.5vh;
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  padding: 0 var(--e-lg);
+  border-radius: var(--r-pill);
+  background: var(--c-int-botao);
+  border: var(--b-normal) solid var(--c-int-botao-borda);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-menu);
+  cursor: pointer;
+}
+.orb-int-acao svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.7;
+}
+
+.orb-int-secao {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: var(--e-lg);
+  margin: 0;
+  padding-left: var(--e-lg);
+  font-size: var(--t-titulo-secao);
+  font-weight: var(--fw-titulo);
+}
+.orb-int-secao::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: var(--b-seletor);
+  border-radius: var(--b-ativo);
+  background: var(--c-acento);
+  box-shadow: var(--g-sutil);
+}
+.orb-int-secao small {
+  font-size: var(--t-pequeno);
+  font-weight: var(--fw-normal);
+  color: var(--c-texto-2);
+}
+
+.orb-toggle {
+  width: 72px;
+  height: 40px;
+  flex: none;
+  position: relative;
+  border-radius: var(--r-pill);
+  border: var(--b-normal) solid var(--c-borda);
+  background: var(--c-trilho);
+  cursor: pointer;
+  transition: background var(--a-hover);
+}
+.orb-toggle::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-pill);
+  background: var(--c-texto);
+  transition: left var(--a-hover) var(--a-ease);
+}
+.orb-toggle.on {
+  background: var(--c-toggle-on);
+  border-color: var(--c-acento);
+  box-shadow: var(--g-medio);
+}
+.orb-toggle.on::after {
+  left: 36px;
+}
+
+/* --- Páginas reais: rolagem, seletor, menu, diálogo, aviso --- */
+.orb-int-rolagem {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-int-acao-borda) transparent;
+}
+/* Espaço no fim da rolagem (o conteúdo é posicionado em % da janela). */
+.orb-int-fim {
+  height: var(--e-respiro);
+}
+.orb-int-marca,
+.orb-int-lateral {
+  z-index: 2;
+}
+a.orb-int-marca {
+  text-decoration: none;
+  color: inherit;
+}
+.orb-int-vazio {
+  padding: var(--e-xxl) var(--e-xl);
+  border-radius: var(--r-painel);
+  background: var(--c-int-tabela);
+  border: var(--b-normal) solid var(--c-int-tabela-borda);
+  color: var(--c-texto-2);
+  font-size: var(--t-menu);
+  text-align: center;
+}
+.orb-int-mais {
+  align-self: center;
+  margin-top: var(--e-md);
+}
+
+.orb-seletor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.orb-seletor select {
+  height: 5.5vh;
+  min-height: 40px;
+  min-width: 7.2vw;
+  padding: 0 calc(var(--e-lg) + 28px) 0 var(--e-lg);
+  border-radius: var(--r-cartao-aba);
+  background: var(--c-int-campo);
+  border: var(--b-normal) solid var(--c-int-campo-borda);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-menu);
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+.orb-seletor select:focus-visible {
+  border-color: var(--c-acento);
+  box-shadow: var(--g-sutil);
+}
+.orb-seletor option {
+  background: var(--c-int-campo);
+  color: var(--c-texto);
+}
+.orb-seletor svg {
+  position: absolute;
+  right: var(--e-lg);
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.orb-menu {
+  position: relative;
+  display: inline-grid;
+  justify-self: center;
+}
+.orb-menu-lista {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--e-xs));
+  z-index: 5;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--e-sm);
+  border-radius: var(--r-medio);
+  background: var(--c-int-painel);
+  border: var(--b-normal) solid var(--c-int-painel-borda);
+  box-shadow: var(--g-sutil);
+  backdrop-filter: blur(var(--d-vidro));
+}
+.orb-menu-lista button {
+  padding: var(--e-12) var(--e-md);
+  border: 0;
+  border-radius: var(--r-pequeno);
+  background: transparent;
+  text-align: left;
+  font-size: var(--t-corpo);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.orb-menu-lista button:hover,
+.orb-menu-lista button:focus-visible {
+  background: rgba(var(--c-acento-rgb), 0.1);
+  outline: none;
+}
+
+.orb-pilula {
+  height: 5.5vh;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-md);
+  padding: 0 var(--e-xl);
+  border-radius: var(--r-pill);
+  background: var(--c-int-botao);
+  border: var(--b-normal) solid var(--c-int-botao-borda);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-menu);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--a-hover), background var(--a-hover);
+}
+.orb-pilula svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.7;
+}
+.orb-pilula:hover:not(:disabled),
+.orb-int-acao:hover {
+  border-color: var(--c-acento);
+}
+.orb-pilula.forte {
+  background: var(--c-int-ativo);
+  border-color: var(--c-acento);
+  box-shadow: var(--g-sutil);
+}
+.orb-pilula.perigo:hover:not(:disabled) {
+  border-color: var(--c-perigo);
+  color: var(--c-perigo);
+}
+.orb-pilula:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.orb-campo {
+  height: 5.5vh;
+  min-height: 40px;
+  padding: 0 var(--e-lg);
+  border-radius: var(--r-cartao-aba);
+  background: var(--c-int-campo);
+  border: var(--b-normal) solid var(--c-int-campo-borda);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-menu);
+  outline: none;
+  min-width: 0;
+}
+.orb-campo:focus {
+  border-color: var(--c-acento);
+  box-shadow: var(--g-sutil);
+}
+.orb-campo.mono {
+  font-family: var(--f-mono);
+  font-size: var(--t-pequeno);
+}
+
+.orb-dialogo-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--c-int-dialogo-fundo);
+}
+.orb-dialogo {
+  width: min(720px, 90vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-painel);
+  background: var(--c-int-painel);
+  border: var(--b-normal) solid var(--c-int-tabela-borda);
+  box-shadow: var(--g-medio);
+  backdrop-filter: blur(var(--d-vidro));
+}
+.orb-dialogo header {
+  display: flex;
+  align-items: center;
+  padding: var(--e-lg) var(--e-xl);
+  border-bottom: var(--b-normal) solid var(--c-divisor);
+}
+.orb-dialogo h2 {
+  flex: 1;
+  margin: 0;
+  font-size: var(--t-titulo-secao);
+  font-weight: var(--fw-titulo);
+}
+.orb-dialogo-x {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  cursor: pointer;
+}
+.orb-dialogo-x:hover {
+  background: rgba(var(--c-acento-rgb), 0.1);
+}
+.orb-dialogo-x svg {
+  width: 26px;
+  height: 26px;
+}
+.orb-dialogo-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-md);
+  padding: var(--e-lg) var(--e-xl);
+  overflow-y: auto;
+  font-size: var(--t-menu);
+}
+.orb-dialogo footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--e-md);
+  padding: var(--e-lg) var(--e-xl);
+  border-top: var(--b-normal) solid var(--c-divisor);
+}
+.orb-marcar {
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  cursor: pointer;
+}
+.orb-marcar input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--c-acento);
+}
+.orb-marcar small {
+  color: var(--c-texto-2);
+  font-size: var(--t-pequeno);
+}
+
+.orb-aviso {
+  position: fixed;
+  left: 50%;
+  bottom: var(--e-xl);
+  z-index: 12;
+  transform: translateX(-50%);
+  padding: var(--e-md) var(--e-xl);
+  border-radius: var(--r-pill);
+  background: var(--c-int-ativo);
+  border: var(--b-normal) solid var(--c-acento);
+  box-shadow: var(--g-sutil);
+  font-size: var(--t-corpo);
+}
+
+/* Janelas menores que a ficha (1920): o menu lateral encolhe sem cortar ícone nem texto. */
+@media (max-width: 1600px) {
+  .orb-int-item {
+    gap: var(--e-12);
+    padding: 0 var(--e-md);
+    font-size: var(--t-corpo);
+  }
+  .orb-int-item svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-width: 1360px) {
+  .orb-int-item {
+    gap: var(--e-sm);
+    padding: 0 var(--e-12);
+    font-size: var(--t-pequeno);
+  }
+  .orb-int-item svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ao abrir uma página interna, o conteúdo surge de leve (a marca e o menu ficam parados) */
+.orb-int-rolagem > * {
+  animation: int-entra 220ms var(--a-ease) backwards;
+}
+@keyframes int-entra {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}

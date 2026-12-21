@@ -1,0 +1,429 @@
+html,
+body,
+#root {
+  background: transparent;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ------------------------------------------------ fundo das camadas de tela cheia
+   A imagem é a captura da aba atual; o desfoque e o escurecimento vêm de cada tela (tokens). */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.55);
+  animation: fade var(--t-med) var(--ease);
+}
+.backdrop img {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: blur(18px) brightness(0.45) saturate(1.2);
+}
+.backdrop[data-mode='switcher'],
+.backdrop[data-mode='dock'],
+.backdrop[data-mode='omnibox'] {
+  background: var(--c-fundo);
+}
+.backdrop[data-mode='switcher'] img,
+.backdrop[data-mode='dock'] img,
+.backdrop[data-mode='omnibox'] img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: none;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------ pilha do topo */
+.top-stack {
+  display: flex;
+  flex-direction: column;
+}
+/* A view de interface no modo barra é só uma faixa (TOP_HEIGHTS.topbar em Overlay.ts):
+   fileira de abas + barra de endereço, como num navegador comum. */
+.topbar-wrap {
+  position: relative;
+  height: var(--topbar-h);
+  flex: none;
+}
+
+/* camadas de tela cheia com as telas 03, 04 e 07 */
+.dock-layer,
+.switcher-layer,
+.omni-layer {
+  position: fixed;
+  inset: 0;
+}
+.omni-layer .t07-overlay {
+  position: fixed;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* busca na página */
+.find-wrap {
+  height: var(--find-h);
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 14px;
+}
+.find {
+  width: 400px;
+  height: 44px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 14px;
+  color: var(--text-2);
+  background: var(--surface-strong);
+  animation: drop var(--t-fast) var(--ease);
+}
+.find input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+}
+.find .count {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* aviso */
+.toast-wrap {
+  height: var(--toast-h);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.toast {
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  background: var(--surface-strong);
+  font-size: var(--fs-sm);
+  animation: drop var(--t-fast) var(--ease);
+}
+
+/* pedido de permissão */
+.prompt-wrap {
+  height: var(--prompt-h);
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+.prompt {
+  width: min(620px, 100%);
+  border-radius: var(--r-lg);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface-strong);
+  animation: drop var(--t-med) var(--ease);
+}
+.prompt-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: none;
+}
+.prompt-body {
+  flex: 1;
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.prompt-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--surface-hover);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #001318;
+  font-weight: 600;
+}
+.btn.primary:hover {
+  filter: brightness(1.1);
+}
+.btn.big {
+  height: 42px;
+  padding: 0 28px;
+  font-size: var(--fs-md);
+}
+
+/* ------------------------------------------------ primeira abertura */
+.onboarding {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.onb-card {
+  width: min(560px, calc(100% - 40px));
+  padding: 34px 36px 30px;
+  border-radius: var(--r-xl);
+  background: var(--surface-strong);
+  animation: drop var(--t-med) var(--ease);
+}
+.onb-card h1 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+}
+.onb-card .lead {
+  margin: 0 0 22px;
+  color: var(--text-2);
+}
+.onb-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: grid;
+  gap: 16px;
+}
+.onb-card li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: var(--text-2);
+}
+.onb-card li b {
+  color: var(--text);
+}
+.onb-kbd {
+  display: flex;
+  gap: 4px;
+  min-width: 96px;
+}
+
+/* linha do rodapé em repouso (a view inteira tem 120×3 px nesse estado) */
+.edge-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent) 75%, transparent);
+  box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.9);
+}
+@media (min-height: 10px) {
+  .edge-line {
+    display: none;
+  }
+}
+@media (max-width: 10px) {
+  .edge-line {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------ endereço dentro da barra fixa */
+.omni-inline {
+  position: fixed;
+  inset: 0;
+}
+.omni-inline-campo {
+  position: fixed;
+  box-sizing: border-box;
+  padding: 0 var(--e-12) 0 var(--e-12);
+  border-radius: var(--r-pill);
+  border: var(--b-normal) solid var(--c-acento);
+  background: var(--c-nb-campo);
+  box-shadow: var(--g-sutil);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--nb-texto-campo);
+  outline: none;
+}
+.omni-inline-campo::placeholder {
+  color: var(--c-texto-3);
+}
+.omni-inline-campo.anonima {
+  border-color: rgba(var(--c-magenta-rgb), 0.7);
+}
+.omni-inline-lista {
+  position: fixed;
+  margin: 0;
+  padding: var(--e-xs);
+  list-style: none;
+  border-radius: var(--r-md);
+  background: var(--c-nb-barra);
+  border: var(--b-normal) solid var(--c-nb-campo-borda);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  animation: drop var(--t-fast) var(--ease);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.omni-inline-lista li {
+  display: flex;
+  align-items: center;
+  gap: var(--e-sm);
+  height: 34px;
+  padding: 0 var(--e-sm);
+  border-radius: var(--r-sm);
+  font-size: var(--nb-texto);
+  color: var(--c-texto);
+  cursor: default;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.omni-inline-lista li.sel {
+  background: rgba(var(--c-acento-rgb), 0.14);
+}
+.omni-inline-ic,
+.omni-inline-fav {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--c-texto-2);
+  border-radius: 3px;
+}
+.omni-inline-titulo {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.omni-inline-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--c-acento);
+  opacity: 0.85;
+}
+.omni-inline-quando {
+  flex: none;
+  color: var(--c-texto-3);
+  font-size: 12px;
+}
+
+/* troca de aba pela roda ou Ctrl+Tab: a camada se apaga e revela a aba nova por baixo */
+@keyframes sair {
+  to {
+    opacity: 0;
+  }
+}
+/* modo "barra escondida": a barra desce ao aparecer */
+.topbar-wrap.solta {
+  animation: drop var(--t-med) var(--ease);
+}
+
+/* Roda: o cartão sob o mouse cresce e acende suave (a posição e a rotação são do Framer,
+   então aqui não entra transform) */
+.t03-cartao {
+  transition:
+    width var(--a-hover) var(--a-ease),
+    height var(--a-hover) var(--a-ease),
+    border-radius var(--a-hover),
+    border-color var(--a-hover),
+    box-shadow var(--a-hover),
+    background var(--a-hover);
+}
+.t03-etiqueta {
+  animation: etiqueta-entra var(--t-med) var(--ease);
+}
+@keyframes etiqueta-entra {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+.t03-acoes {
+  animation: fade var(--t-fast) var(--ease);
+}
+
+/* Ctrl+Tab: o realce passa de um cartão para o outro com transição, em vez de pular */
+.t04-cartao {
+  transition:
+    transform var(--a-ctrl-tab) var(--a-ease),
+    border-radius var(--a-ctrl-tab),
+    border-color var(--a-ctrl-tab),
+    box-shadow var(--a-ctrl-tab),
+    background var(--a-ctrl-tab);
+}
+.t04-cartao:hover:not(.sel) {
+  border-color: rgba(var(--c-acento-rgb), 0.45);
+}
+
+/* Dentro da escala, o desfoque de fundo (backdrop-filter) espelha as bordas no Chromium.
+   O fundo já é uma foto parada da aba, então o desfoque vai direto na foto. */
+.escala .t03-escurece,
+.escala .t04 {
+  backdrop-filter: none;
+}
+.backdrop[data-mode='dock'],
+.backdrop[data-mode='switcher'] {
+  overflow: hidden;
+}
+.backdrop[data-mode='dock'] img {
+  inset: calc(-2 * var(--d-roda));
+  width: calc(100% + 4 * var(--d-roda));
+  height: calc(100% + 4 * var(--d-roda));
+  filter: blur(var(--d-roda));
+}
+.backdrop[data-mode='switcher'] img {
+  inset: calc(-2 * var(--d-ctrl-tab));
+  width: calc(100% + 4 * var(--d-ctrl-tab));
+  height: calc(100% + 4 * var(--d-ctrl-tab));
+  filter: blur(var(--d-ctrl-tab));
+}
+
+/* Ctrl+Tab: os cartões entram em sequência rápida ao abrir */
+.t04-cartao {
+  animation: cartao-entra var(--t-med) var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 14ms);
+}
+@keyframes cartao-entra {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.97;
+  }
+}

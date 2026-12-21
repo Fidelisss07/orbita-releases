@@ -1,0 +1,43 @@
+.err {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+}
+.err-card {
+  max-width: 560px;
+  text-align: center;
+  color: var(--text-2);
+}
+.err-card > svg {
+  color: var(--accent);
+}
+.err-card h1 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 18px 0 8px;
+}
+.err-url {
+  word-break: break-all;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+.err-card.danger > svg {
+  color: var(--danger);
+}
+.err-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.link-btn {
+  background: none;
+  border: 0;
+  color: var(--text-3);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  margin-top: 18px;
+}

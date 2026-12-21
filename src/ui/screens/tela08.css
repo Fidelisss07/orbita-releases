@@ -1,0 +1,121 @@
+/* Tela 08 — histórico. Posições em % da janela (ficha 08). */
+.t08-busca {
+  position: absolute;
+  left: 18.8%;
+  top: 12%;
+  width: 79.4%;
+  height: 5.7%;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  padding: 0 var(--e-xl);
+  border-radius: var(--r-pill);
+  background: var(--c-int-busca);
+  border: var(--b-ativo) solid var(--c-acento);
+  box-shadow: var(--g-medio), var(--g-interno);
+}
+.t08-busca svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.8;
+}
+.t08-busca input {
+  flex: 1;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-menu);
+}
+.t08-busca input::placeholder {
+  color: var(--c-texto-2);
+}
+.t08-dias {
+  position: absolute;
+  left: 18.8%;
+  top: 20%;
+  width: 79.4%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+}
+.t08-dia-titulo {
+  position: relative;
+  height: 4.5vh;
+  align-items: center;
+}
+.t08-tabela {
+  margin-top: var(--e-sm);
+  padding: var(--e-xs) 0;
+  border-radius: var(--r-painel);
+  background: var(--c-int-tabela);
+  border: var(--b-normal) solid var(--c-int-tabela-borda);
+  box-shadow: var(--g-sutil);
+}
+.t08-linha {
+  height: 5.1vh;
+  display: grid;
+  grid-template-columns: 6.6% 3.8% 30.6% 1fr 4.4% 3.6%;
+  align-items: center;
+  margin: 0 1.4%;
+  padding-left: 1%;
+  font-size: var(--t-menu);
+}
+.t08-linha + .t08-linha {
+  border-top: var(--b-normal) solid var(--c-divisor);
+}
+.t08-hora {
+  color: var(--c-texto-2);
+}
+.t08-fav {
+  width: 32px;
+  height: 32px;
+}
+.t08-titulo {
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: var(--e-md);
+}
+.t08-url {
+  padding-left: var(--e-lg);
+  border-left: var(--b-normal) solid var(--c-divisor);
+  font-family: var(--f-mono);
+  font-size: var(--t-pequeno);
+  color: var(--c-texto-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.t08-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  border: 0;
+  border-radius: var(--r-pequeno);
+  background: transparent;
+  color: var(--c-texto);
+  cursor: pointer;
+}
+.t08-btn:hover {
+  background: rgba(var(--c-acento-rgb), 0.1);
+}
+.t08-btn svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.7;
+}
+.t08-titulo:hover {
+  color: var(--c-acento);
+}
+.t08-linha .orb-menu {
+  justify-self: center;
+}
+.t08-busca:focus-within {
+  box-shadow: var(--g-forte), var(--g-interno);
+}

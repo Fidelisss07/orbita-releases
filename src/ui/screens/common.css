@@ -1,0 +1,276 @@
+@import '@fontsource-variable/figtree';
+@import '@fontsource/fira-mono/400.css';
+@import '@fontsource/fira-mono/500.css';
+@import '@styles/tokens.css';
+
+.orb-tela {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-fundo);
+  color: var(--c-texto);
+  font-family: var(--f-ui);
+  font-size: var(--t-corpo);
+  -webkit-font-smoothing: antialiased;
+}
+.orb-tela *,
+.orb-tela *::before,
+.orb-tela *::after {
+  box-sizing: border-box;
+}
+.orb-tela button {
+  font: inherit;
+  color: inherit;
+}
+.orb-mono {
+  font-family: var(--f-mono);
+}
+
+/* marca */
+.orb-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  font-weight: var(--fw-forte);
+  font-size: var(--t-titulo-pagina);
+  color: var(--c-texto);
+}
+.orb-marca-img {
+  width: 1.75em;
+  height: 1.75em;
+  object-fit: contain;
+  filter: drop-shadow(var(--g-sutil));
+}
+
+/* favicon */
+.orb-fav {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  box-sizing: border-box;
+  object-fit: contain;
+  /* em px: padding em % seria calculado pela largura do elemento pai */
+  padding: var(--e-xs);
+  border-radius: var(--r-pequeno);
+  background: var(--c-fav-fundo);
+  border: var(--b-normal) solid var(--c-fav-borda);
+}
+.orb-fav-letra {
+  display: inline-grid;
+  place-items: center;
+  background: var(--c-painel-ativo);
+  color: var(--c-acento);
+  font-size: var(--t-legenda);
+  font-weight: var(--fw-negrito);
+}
+
+/* indicador da dock */
+.orb-dock-indicador {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 97.4%;
+  height: var(--b-normal);
+  background: linear-gradient(90deg, transparent, rgba(var(--c-acento-rgb), 0.12) 20%, rgba(var(--c-acento-rgb), 0.12) 80%, transparent);
+  pointer-events: none;
+}
+.orb-dock-indicador span {
+  position: absolute;
+  left: 46.6%;
+  width: 6.8%;
+  top: calc(-1 * var(--b-normal));
+  height: var(--b-selecionado);
+  border-radius: var(--b-ativo);
+  background: var(--c-acento);
+  box-shadow: var(--g-medio);
+}
+.orb-dock-indicador.anonimo {
+  background: linear-gradient(90deg, transparent, rgba(var(--c-magenta-rgb), 0.18) 15%, rgba(var(--c-magenta-rgb), 0.18) 85%, transparent);
+}
+.orb-dock-indicador.anonimo span {
+  left: 46%;
+  width: 8%;
+  background: var(--c-magenta);
+  box-shadow: var(--g-magenta-forte);
+}
+
+/* barra do topo (tela 02) */
+.orb-barra-topo {
+  position: absolute;
+  left: 1.7%;
+  top: 1.3%;
+  width: 96.6%;
+  height: 6.1%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-barra-topo);
+  background: var(--c-painel-2);
+  border: var(--b-normal) solid var(--c-borda-ciano);
+  box-shadow: -14px 0 32px -12px rgba(var(--c-acento-rgb), 0.45), var(--g-sutil), var(--sombra);
+  box-sizing: border-box;
+  padding: 0 1.6% 0 1.35%;
+  -webkit-app-region: drag;
+}
+.orb-barra-topo button {
+  -webkit-app-region: no-drag;
+}
+.orb-barra-topo.anonima {
+  border-color: var(--c-magenta);
+  box-shadow: -14px 0 32px -12px rgba(var(--c-magenta-rgb), 0.45), var(--g-magenta-sutil), var(--sombra);
+}
+.orb-bt-nav {
+  /* 1920 px: endereço começa em 16,9% da barra (ficha 02) */
+  flex: 0 0 15.55%;
+  min-width: max-content;
+  display: flex;
+  gap: var(--e-xl);
+}
+.orb-bt-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--e-12);
+  background: transparent;
+  color: var(--c-texto);
+  cursor: pointer;
+  transition: background var(--a-hover) var(--a-ease), color var(--a-hover);
+}
+.orb-bt-btn svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.8;
+}
+.orb-bt-btn:hover:not(:disabled) {
+  background: rgba(var(--c-acento-rgb), 0.1);
+}
+.orb-bt-btn:disabled {
+  color: var(--c-texto-desab);
+  cursor: default;
+}
+.orb-bt-endereco {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 57%;
+  color: var(--c-texto);
+  font: inherit;
+  text-align: left;
+  cursor: text;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  padding: 0 var(--e-xl);
+  border-radius: var(--r-barra-topo);
+  background: var(--c-painel-3);
+  border: var(--b-normal) solid var(--c-borda-sutil);
+  box-shadow: -8px 0 18px -10px rgba(var(--c-acento-rgb), 0.35);
+}
+.orb-bt-cadeado {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.8;
+  flex: none;
+}
+.orb-bt-url {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-endereco);
+  color: var(--c-texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.orb-bt-protecao {
+  position: relative;
+  flex: none;
+  min-width: 10.6%;
+  margin-left: 1.4%;
+  padding: 0 var(--e-lg);
+  white-space: nowrap;
+  color: var(--c-texto);
+  font: inherit;
+  cursor: pointer;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-12);
+  border-radius: var(--r-barra-topo);
+  background: var(--c-painel-2);
+  border: var(--b-normal) solid var(--c-borda-sutil);
+  font-size: var(--t-pequeno);
+}
+.orb-bt-protecao svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.8;
+}
+.orb-bt-janela {
+  margin-left: auto;
+  flex: none;
+  display: flex;
+  gap: var(--e-xl);
+  padding-left: var(--e-xl);
+  border-left: var(--b-normal) solid var(--c-divisor-barra);
+}
+
+/* estados da barra do topo no app real */
+.orb-bt-endereco.seg-http .orb-bt-cadeado,
+.orb-bt-endereco.seg-cert-error .orb-bt-cadeado,
+.orb-bt-aviso {
+  color: var(--c-perigo);
+}
+.orb-bt-aviso,
+.orb-bt-zoom {
+  flex: none;
+  font-size: var(--t-pequeno);
+}
+.orb-bt-zoom {
+  font-family: var(--f-mono);
+  color: var(--c-texto-2);
+}
+.orb-bt-chip {
+  flex: none;
+  padding: 0 var(--e-sm);
+  border-radius: var(--r-pill);
+  border: var(--b-normal) solid var(--c-magenta);
+  color: var(--c-magenta);
+  font-size: var(--t-micro);
+}
+.orb-bt-estrela {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  color: var(--c-texto-2);
+  cursor: pointer;
+}
+.orb-bt-estrela svg {
+  width: 24px;
+  height: 24px;
+}
+.orb-bt-estrela:hover {
+  background: rgba(var(--c-acento-rgb), 0.1);
+}
+.orb-bt-estrela.on {
+  color: var(--c-acento);
+}
+.orb-bt-estrela.on svg {
+  fill: currentColor;
+}
+.orb-bt-protecao.off {
+  color: var(--c-texto-desab);
+}
+.orb-bt-fechar:hover:not(:disabled) {
+  background: var(--c-perigo);
+}
+.orb-bt-restaurar {
+  transform: scaleX(-1);
+}

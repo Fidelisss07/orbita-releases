@@ -1,0 +1,35 @@
+# Instalador do Windows (NSIS). Gerar com: npm run dist (no Windows) ou pelo workflow do GitHub.
+appId: app.orbita.navegador
+productName: Orbita
+copyright: Uso pessoal
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - node_modules/@ghostery/adblocker-electron-preload/**
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  executableName: Orbita
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Orbita
+  include: build/installer.nsh
+  artifactName: Orbita-Setup-${version}.${ext}
+protocols:
+  - name: Endereço da web
+    schemes: [http, https]
+publish:
+  provider: github
+  owner: fidelisss07
+  repo: orbita-releases
+  releaseType: release

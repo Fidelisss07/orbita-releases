@@ -1,0 +1,193 @@
+/* Tela 07 — barra de endereço com sugestões. Posições em % da janela (ficha 07). */
+.t07-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: var(--c-be-overlay);
+  backdrop-filter: blur(var(--d-endereco));
+}
+.t07-painel {
+  position: absolute;
+  z-index: 26;
+  left: 19.9%;
+  top: 1.5%;
+  width: 60.1%;
+  max-height: 96%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-be-painel);
+  background: var(--c-be-painel);
+  border: var(--b-normal) solid var(--c-be-painel-borda);
+  box-shadow: var(--g-medio), var(--sombra);
+  color: var(--c-texto);
+}
+.t07-campo {
+  flex: none;
+  height: 8.6%;
+  margin: calc(-1 * var(--b-normal));
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  padding: 0 var(--e-xl);
+  border-radius: var(--r-be-campo);
+  background: var(--c-be-campo);
+  border: var(--b-normal) solid var(--c-be-campo-borda);
+  box-shadow: var(--g-medio);
+}
+.t07-campo svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.8;
+}
+.t07-consulta {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  color: var(--c-texto);
+  caret-color: var(--c-acento);
+  font-family: var(--f-mono);
+  font-size: var(--t-medio);
+  letter-spacing: 0.04em;
+}
+
+.t07-grupo {
+  margin: 0 2.4%;
+  padding: var(--e-xs) 0;
+  border-bottom: var(--b-normal) solid var(--c-be-divisor);
+}
+.t07-grupo:last-child {
+  border-bottom: 0;
+}
+.t07-rotulo {
+  height: 5.4vh;
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  font-size: var(--t-medio);
+  color: var(--c-be-rotulo);
+}
+.t07-rotulo svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.7;
+}
+.t07-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  padding: 0 var(--e-md);
+  border-radius: var(--r-linha);
+  font-size: var(--t-medio);
+  border: var(--b-ativo) solid transparent;
+}
+.t07-linha > svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  stroke-width: 1.7;
+}
+.t07-pesquisa {
+  height: 5.2vh;
+  padding-left: var(--e-lg);
+}
+.t07-linha.sel {
+  margin: 0 -1.2%;
+  padding-left: calc(var(--e-lg) + 1.2%);
+  padding-right: calc(var(--e-md) + 1.2%);
+  background: var(--c-be-sel);
+  border-color: var(--c-be-sel-borda);
+  box-shadow: var(--g-forte), var(--g-interno);
+}
+.t07-titulo {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t07-detalhe {
+  color: var(--c-texto-2);
+  font-size: var(--t-corpo);
+}
+.t07-enter {
+  color: var(--c-texto);
+}
+.t07-pagina {
+  height: 6.7vh;
+}
+.t07-hist + .t07-hist {
+  border-top: var(--b-normal) solid var(--c-be-divisor);
+  border-radius: 0;
+}
+.t07-fav {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  stroke-width: 1.6;
+}
+.t07-textos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.t07-url {
+  font-size: var(--t-corpo);
+  color: var(--c-texto-2);
+}
+.t07-quando {
+  font-size: var(--t-corpo);
+  color: var(--c-texto-2);
+}
+.t07-estrela {
+  width: 30px;
+  height: 30px;
+  color: var(--c-acento);
+  fill: var(--c-acento);
+  filter: drop-shadow(var(--g-sutil));
+}
+.t07-trocar {
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  font-size: var(--t-corpo);
+  color: var(--c-texto-2);
+}
+.t07-trocar svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* a linha da dock continua visível por cima do desfoque */
+.t07-overlay + .orb-dock-indicador {
+  z-index: 26;
+}
+.t07-lista {
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: var(--e-md) 0 var(--e-sm);
+}
+.t07-linha {
+  cursor: pointer;
+}
+.t07-esc {
+  flex: none;
+  padding: 0 var(--e-sm);
+  border: var(--b-normal) solid var(--c-borda);
+  border-radius: var(--r-pequeno);
+  font-family: var(--f-ui);
+  font-size: var(--t-micro);
+  color: var(--c-texto-3);
+}
+.t07-painel.anonima,
+.t07-painel.anonima .t07-campo {
+  border-color: var(--c-magenta);
+  box-shadow: var(--g-magenta-medio);
+}
+.t07-painel.anonima .t07-linha.sel {
+  border-color: var(--c-magenta);
+  background: var(--c-painel-anonimo);
+  box-shadow: var(--g-magenta-forte);
+}

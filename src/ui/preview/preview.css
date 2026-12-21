@@ -1,0 +1,23 @@
+.pv-palco {
+  position: fixed;
+  inset: 0;
+}
+.pv-falta {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 24px system-ui;
+}
+.pv-ajuda {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 999;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font: 14px system-ui;
+}

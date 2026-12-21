@@ -1,0 +1,225 @@
+/* Tela 03 — roda de abas. Posições em % da janela (ficha 03). */
+.t03 {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+.t03-escurece {
+  position: absolute;
+  inset: 0;
+  background: var(--c-roda-escurece);
+  backdrop-filter: blur(var(--d-roda));
+}
+.t03-base {
+  position: absolute;
+  left: 1%;
+  top: 59%;
+  width: 98%;
+  height: 32%;
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  background: linear-gradient(180deg, rgba(var(--c-acento-rgb), 0.04), var(--c-roda-base) 45%);
+  border-top: var(--b-normal) solid var(--c-roda-base-borda);
+}
+/* brilho ciano central na borda de baixo da base */
+.t03-base::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: var(--b-ativo);
+  background: linear-gradient(90deg, transparent, var(--c-acento), transparent);
+  box-shadow: var(--g-forte);
+}
+.t03-base::before {
+  content: '';
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: 0;
+  height: 45%;
+  background: radial-gradient(ellipse at 50% 100%, var(--c-roda-brilho-centro), transparent 70%);
+}
+.t03-faixa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 91%;
+  bottom: 0;
+  background: var(--c-roda-faixa);
+}
+
+.t03-cartao {
+  position: absolute;
+  width: 13%;
+  height: 20%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-painel);
+  background: var(--c-roda-cartao);
+  border: var(--b-normal) solid var(--c-roda-cartao-borda);
+  box-shadow: var(--sombra), var(--brilho-topo-vidro);
+  overflow: visible;
+}
+.t03-cartao.atual {
+  width: 16%;
+  height: 21%;
+  z-index: 2;
+  border-radius: var(--r-cartao-aba);
+  background: var(--c-roda-cartao-ativo);
+  /* borda grossa por sombra: não muda o tamanho interno, o cartão cresce sem tranco */
+  border-color: var(--c-acento);
+  box-shadow: 0 0 0 calc(var(--b-selecionado) - var(--b-normal)) var(--c-acento), var(--g-forte), var(--g-interno);
+}
+.t03-face {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.t03-acoes {
+  position: absolute;
+  top: calc(13% - 15px);
+  right: var(--e-md);
+  display: flex;
+  gap: var(--e-xs);
+}
+.t03-fechar.on {
+  color: var(--c-magenta);
+}
+.t03-lua {
+  color: var(--c-texto-2);
+}
+.t03-cartao.anonima {
+  border-color: var(--c-magenta);
+}
+.t03-cartao.descartada .t03-mini {
+  opacity: 0.35;
+}
+.t03-cab {
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  height: 26%;
+  padding: 0 var(--e-lg);
+  border-bottom: var(--b-normal) solid var(--c-borda-sutil);
+  font-size: var(--t-pequeno);
+  color: var(--c-texto);
+}
+.t03-cartao.atual .t03-cab {
+  font-size: var(--t-corpo);
+}
+.t03-cartao.atual .t03-ico {
+  width: 38px;
+  height: 38px;
+}
+.t03-ico {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  stroke-width: 1.6;
+}
+.t03-pin {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--c-magenta);
+  fill: var(--c-magenta);
+  filter: drop-shadow(var(--g-magenta-sutil));
+}
+.t03-titulo {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t03-fechar {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--c-roda-fechar);
+  border: var(--b-normal) solid var(--c-roda-cartao-borda);
+  color: var(--c-texto);
+  cursor: pointer;
+}
+.t03-fechar svg {
+  width: 17px;
+  height: 17px;
+}
+.t03-mini {
+  display: block;
+  flex: 1;
+  margin: var(--e-sm);
+  border-radius: var(--r-pequeno);
+  background-size: cover;
+  background-position: center top;
+}
+
+.t03-etiqueta {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--e-lg));
+  transform: translateX(-50%);
+  padding: var(--e-md) var(--e-xl);
+  border-radius: var(--r-cartao-aba);
+  background: var(--c-roda-etiqueta);
+  border: var(--b-normal) solid var(--c-roda-etiqueta-borda);
+  box-shadow: var(--g-sutil);
+  font-size: var(--t-corpo);
+  white-space: nowrap;
+}
+
+.t03-nova {
+  position: absolute;
+  left: 47.9%;
+  top: 81%;
+  width: 4.2%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--c-roda-nova);
+  border: var(--b-normal) solid var(--c-roda-nova-borda);
+  box-shadow: var(--g-medio);
+  color: var(--c-texto);
+  cursor: pointer;
+  z-index: 3;
+}
+.t03-nova svg {
+  width: 40%;
+  height: 40%;
+}
+.t03-extras {
+  position: absolute;
+  left: 95.7%;
+  color: var(--c-texto);
+  font: inherit;
+  cursor: pointer;
+  top: 83%;
+  width: 2.9%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--c-roda-contador);
+  border: var(--b-normal) solid var(--c-roda-contador-borda);
+  box-shadow: var(--g-sutil);
+  font-size: var(--t-pequeno);
+  z-index: 3;
+}
+
+.t03-extras-antes {
+  left: 1.4%;
+}

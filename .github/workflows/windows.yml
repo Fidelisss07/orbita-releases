@@ -1,0 +1,53 @@
+# Gera o instalador do Windows e publica a versão nova no repositório público Fidelisss07/orbita-releases,
+# que é de onde o Orbita instalado baixa as atualizações (electron-updater).
+#
+# No orbita-releases (público): roda a cada push no main. Se a versão do package.json ainda não tem
+# Release, gera o instalador e publica com o próprio GITHUB_TOKEN (não precisa de token extra).
+# No repositório privado de desenvolvimento: só roda à mão (aba Actions) e só confere se o instalador
+# é gerado, sem publicar. O código chega ao público pelo scripts/publicar.sh.
+name: Instalador Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.event.repository.name == 'orbita-releases' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    env:
+      PUBLICO: ${{ github.event.repository.name == 'orbita-releases' && 'sim' || 'nao' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versão nova?
+        id: versao
+        shell: bash
+        run: |
+          v=$(node -p "require('./package.json').version")
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://api.github.com/repos/${{ github.repository }}/releases/tags/v$v")
+          if [ "$PUBLICO" = "sim" ] && [ "$code" = "200" ]; then
+            echo "A versão $v já está publicada; nada a fazer."
+            echo "nova=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "nova=sim" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.versao.outputs.nova == 'sim'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - if: steps.versao.outputs.nova == 'sim'
+        run: npm ci
+      - if: steps.versao.outputs.nova == 'sim'
+        run: npm run typecheck
+      - if: steps.versao.outputs.nova == 'sim'
+        run: npm test
+      - name: Instalador (publica no orbita-releases)
+        if: steps.versao.outputs.nova == 'sim'
+        shell: bash
+        run: |
+          if [ "$PUBLICO" = "sim" ]; then npm run release; else npm run dist; fi
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,505 @@
+/* Tela 06 — configurações. Posições em % da janela (ficha 06). */
+.t06 .orb-int-lateral {
+  height: auto;
+}
+/* Primeira tela em fluxo (cartões, linhas e o resto embaixo), com as medidas da ficha em 1920×1080:
+   cartões de 43,6% da altura, começando em 13,6% e indo de 19,6% a 97,5% da largura. */
+.t06-fluxo {
+  position: absolute;
+  left: 19.6%;
+  top: 13.6%;
+  width: 77.9%;
+  display: flex;
+  flex-direction: column;
+  gap: 3.4vh;
+}
+.t06-cartoes {
+  display: grid;
+  grid-template-columns: 36.3fr 40fr;
+  column-gap: 2%;
+  align-items: stretch;
+}
+.t06-cartao {
+  min-height: 43.6vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--e-lg);
+  border-radius: var(--r-painel);
+  background: var(--c-int-cartao);
+  border: var(--b-normal) solid var(--c-int-cartao-borda);
+  box-shadow: var(--g-sutil);
+}
+.t06-cab {
+  min-height: 10.4vh;
+  padding: var(--e-sm) 0;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+}
+.t06-cab > div {
+  flex: 1;
+}
+.t06-cab h2 {
+  margin: 0;
+  font-size: var(--t-titulo-secao);
+  font-weight: var(--fw-titulo);
+}
+.t06-cab p {
+  margin: var(--e-xs) 0 0;
+  font-size: var(--t-pequeno);
+  color: var(--c-texto-2);
+}
+.t06-cab-ico {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--c-int-campo);
+}
+.t06-cab-ico svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.6;
+}
+.t06-descanso .t06-cab-ico svg {
+  fill: currentColor;
+}
+.t06-bloqueio .t06-cab-ico svg {
+  fill: var(--c-icone-escudo);
+  color: var(--c-acento);
+  filter: drop-shadow(var(--g-medio));
+}
+
+.t06-tempos {
+  margin: 0 calc(-1 * var(--e-lg));
+  padding: var(--e-md) var(--e-lg);
+  border-top: var(--b-normal) solid var(--c-int-campo-borda);
+  border-bottom: var(--b-normal) solid var(--c-int-campo-borda);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-sm);
+}
+.t06-tempo {
+  height: 6vh;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  font-size: var(--t-menu);
+}
+.t06-tempo > svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.6;
+  color: var(--c-texto-2);
+}
+.t06-tempo > span:not(.orb-seletor) {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t06-select {
+  height: 5.5vh;
+  min-width: 7.2vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-lg);
+  padding: 0 var(--e-lg);
+  border-radius: var(--r-cartao-aba);
+  background: var(--c-int-campo);
+  border: var(--b-normal) solid var(--c-int-campo-borda);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--t-menu);
+  cursor: pointer;
+}
+.t06-select svg {
+  width: 24px;
+  height: 24px;
+}
+.t06-nunca {
+  padding: var(--e-lg) 0;
+}
+.t06-nunca-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  font-size: var(--t-menu);
+  color: var(--c-texto-2);
+}
+.t06-nunca-titulo svg {
+  width: 24px;
+  height: 24px;
+  color: var(--c-acento);
+}
+.t06-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  margin-top: var(--e-md);
+}
+.t06-chip {
+  height: 5.4vh;
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  padding: 0 var(--e-md);
+  border-radius: var(--r-cartao-aba);
+  background: var(--c-int-chip);
+  border: var(--b-normal) solid var(--c-int-chip-borda);
+  font-size: var(--t-pequeno);
+}
+.t06-chip-fav {
+  width: 30px;
+  height: 30px;
+}
+.t06-chip button,
+.t06-chip-mais {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--c-texto-2);
+  cursor: pointer;
+}
+.t06-chip button svg {
+  width: 20px;
+  height: 20px;
+}
+.t06-chip-mais {
+  width: 5.4vh;
+  height: 5.4vh;
+  border-radius: var(--r-pill);
+  background: var(--c-int-chip);
+  border: var(--b-normal) solid var(--c-int-chip-borda);
+  color: var(--c-texto);
+}
+.t06-chip-mais svg {
+  width: 28px;
+  height: 28px;
+}
+
+.t06-caixa {
+  height: 7.6vh;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  padding: 0 var(--e-xl);
+  border-radius: var(--r-pequeno);
+  background: var(--c-int-caixa);
+  border: var(--b-normal) solid var(--c-int-caixa-borda);
+  font-size: var(--t-menu);
+}
+.t06-caixa > span:first-of-type {
+  flex: 1;
+}
+.t06-caixa svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.6;
+  color: var(--c-texto-2);
+}
+.t06-ok {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-status-ok);
+  box-shadow: 0 0 10px var(--c-status-ok);
+}
+.t06-divisor {
+  height: var(--b-normal);
+  margin: 3.2vh 0 0;
+  background: var(--c-int-campo-borda);
+}
+.t06-videos {
+  height: 9vh;
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  font-size: var(--t-menu);
+}
+.t06-videos > span {
+  flex: 1;
+}
+.t06-videos > svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.6;
+}
+.t06-aviso {
+  height: 8vh;
+  font-size: var(--t-pequeno);
+  color: var(--c-texto-2);
+}
+.t06-aviso span {
+  max-width: 60ch;
+}
+
+.t06-linhas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7vh;
+}
+.t06-linha {
+  height: 8.6vh;
+  display: flex;
+  align-items: center;
+  gap: var(--e-xl);
+  padding: 0 var(--e-lg) 0 var(--e-xl);
+  border-radius: var(--r-linha);
+  background: var(--c-int-cartao);
+  border: var(--b-normal) solid var(--c-int-cartao-borda);
+}
+.t06-linha > svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.6;
+}
+.t06-linha > div:not(.t06-cores) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-xs);
+}
+.t06-linha b {
+  font-size: var(--t-menu);
+  font-weight: var(--fw-medio);
+}
+.t06-linha small {
+  font-size: var(--t-pequeno);
+  color: var(--c-texto-2);
+}
+.t06-linha .t06-select {
+  min-width: 13vw;
+}
+.t06-cores {
+  display: flex;
+  gap: var(--e-lg);
+}
+.t06-cor {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  border: var(--b-selecionado) solid transparent;
+  cursor: pointer;
+}
+.t06-cor-ciano {
+  background: var(--grad-tema-ciano);
+}
+.t06-cor-roxo {
+  background: var(--grad-tema-roxo);
+}
+.t06-cor-magenta {
+  background: var(--grad-tema-magenta);
+}
+.t06-cor-prata {
+  background: var(--grad-tema-prata);
+}
+.t06-cor.ativa {
+  border-color: var(--c-acento);
+  box-shadow: var(--g-forte);
+}
+
+.t06-indicadores {
+  position: absolute;
+  left: 1.9%;
+  top: 91.7%;
+  height: 4.8%;
+  display: flex;
+  gap: var(--e-xl);
+}
+.t06-indicadores span {
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  padding: 0 var(--e-lg);
+  border-radius: var(--r-menu);
+  background: var(--c-int-linha);
+  border: var(--b-normal) solid var(--c-int-campo-borda);
+  font-size: var(--t-pequeno);
+  color: var(--c-texto-2);
+}
+.t06-indicadores svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* --- Página real --- */
+.t06-listas {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-menu);
+  text-align: left;
+  cursor: pointer;
+}
+.t06-listas:hover {
+  border-color: var(--c-acento);
+}
+.t06-ok.pendente {
+  background: var(--c-texto-2);
+  box-shadow: none;
+}
+.t06-chips {
+  flex-wrap: wrap;
+}
+.t06-chip button:hover {
+  color: var(--c-perigo);
+}
+.t06-chip-campo {
+  height: 5.4vh;
+  width: 12vw;
+  padding: 0 var(--e-md);
+  border-radius: var(--r-cartao-aba);
+  background: var(--c-int-campo);
+  border: var(--b-normal) solid var(--c-acento);
+  color: var(--c-texto);
+  font-family: var(--f-mono);
+  font-size: var(--t-pequeno);
+  outline: none;
+}
+.t06-seletor-largo select {
+  min-width: 13vw;
+}
+.t06-cor:hover:not(.ativa) {
+  border-color: var(--c-borda);
+}
+
+.t06-mais {
+  margin-top: 6vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-xl);
+}
+.t06-mais-titulo {
+  margin: var(--e-md) 0 0;
+  font-size: var(--t-titulo-pagina);
+  font-weight: var(--fw-titulo);
+}
+.t06-grupo {
+  padding: var(--e-md) var(--e-xl) var(--e-sm);
+  border-radius: var(--r-painel);
+  background: var(--c-int-cartao);
+  border: var(--b-normal) solid var(--c-int-cartao-borda);
+  box-shadow: var(--g-sutil);
+  scroll-margin-top: var(--e-xl);
+}
+.t06-grupo > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--e-lg);
+  margin: var(--e-sm) 0 var(--e-md);
+  font-size: var(--t-titulo-secao);
+  font-weight: var(--fw-titulo);
+}
+.t06-grupo > h2 .t06-cab-ico {
+  width: 52px;
+  height: 52px;
+}
+.t06-grupo > h2 .t06-cab-ico svg {
+  width: 30px;
+  height: 30px;
+  color: var(--c-acento);
+}
+.t06-item {
+  min-height: 8vh;
+  display: flex;
+  align-items: center;
+  gap: var(--e-xl);
+  padding: var(--e-md) 0;
+  border-top: var(--b-normal) solid var(--c-divisor);
+  font-size: var(--t-menu);
+}
+.t06-item.bloco {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--e-md);
+}
+.t06-item-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-xs);
+  min-width: 0;
+}
+.t06-item-texto b {
+  font-weight: var(--fw-medio);
+}
+.t06-item-texto small {
+  font-size: var(--t-pequeno);
+  color: var(--c-texto-2);
+  overflow-wrap: anywhere;
+}
+.t06-item-texto small.mono {
+  font-family: var(--f-mono);
+}
+.t06-item-acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--e-md);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.t06-sites {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-md);
+}
+.t06-sites-novo {
+  display: flex;
+  gap: var(--e-md);
+}
+.t06-sites-novo .orb-campo {
+  flex: 1;
+  max-width: 28vw;
+}
+.t06-numero {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-md);
+  color: var(--c-texto-2);
+}
+.t06-numero .orb-campo {
+  width: 7vw;
+  min-width: 90px;
+}
+.t06-estado-ok {
+  color: var(--c-status-ok);
+}
+.t06-estado-nao {
+  color: var(--c-perigo);
+}
+@media (max-width: 1600px) {
+  .t06-tempo,
+  .t06-caixa,
+  .t06-videos {
+    font-size: var(--t-corpo);
+  }
+}
+.t06-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-md);
+  margin-top: calc(-1 * var(--e-md));
+}
+.t06-atalhos a {
+  padding: var(--e-sm) var(--e-lg);
+  border-radius: var(--r-pill);
+  background: var(--c-int-botao);
+  border: var(--b-normal) solid var(--c-int-botao-borda);
+  color: var(--c-texto);
+  text-decoration: none;
+  font-size: var(--t-corpo);
+}
+.t06-atalhos a:hover {
+  border-color: var(--c-acento);
+}
+.t06-linha {
+  scroll-margin-top: var(--e-xl);
+}

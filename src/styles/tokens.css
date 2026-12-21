@@ -1,0 +1,257 @@
+/*
+ * Tokens visuais das 10 telas do Orbita.
+ * Ponto de partida: design/design-tokens.json (valores aproximados para a janela-base 1920 × 1080),
+ * ajustados olhando as telas lado a lado com as imagens de design/.
+ * Nenhum componente usa cor, raio, espaçamento, desfoque, brilho ou tempo fora deste arquivo.
+ */
+:root {
+  /* ---------- cores (design-tokens.json → cores) */
+  --c-fundo: #050b13;
+  --c-fundo-nova-aba: #050d18;
+  --c-fundo-anonimo: #08040b;
+  --c-fundo-site: #080d14;
+  --c-painel: #0d1723;
+  --c-painel-2: #0b151f;
+  --c-painel-3: #101822;
+  --c-painel-ativo: #0a2532;
+  --c-painel-anonimo: #1a0c1b;
+  --c-painel-vidro: rgba(13, 23, 35, 0.72);
+  --c-painel-vidro-forte: rgba(10, 20, 31, 0.92);
+  --c-borda: #25465a;
+  --c-borda-sutil: #182c3b;
+  --c-borda-fraca: #202a36;
+  --c-borda-ciano: #167f95;
+  --c-divisor: #203d4f;
+  --c-divisor-barra: #303e4c;
+  --c-texto: #f2f5fa;
+  --c-texto-2: #b0bece;
+  --c-texto-3: #8f9bab;
+  --c-texto-desab: #747f90;
+  --c-acento: #00dff5;
+  --c-acento-rgb: 0, 223, 245;
+  --c-magenta: #ff42c8;
+  --c-magenta-rgb: 255, 66, 200;
+  --c-sucesso: #00ddb0;
+  --c-perigo: #ed334b;
+  --c-trilho: #3b4c5e;
+  --c-overlay: rgba(4, 10, 18, 0.45);
+  --c-overlay-forte: rgba(4, 11, 19, 0.62);
+  /* cores de tipo de arquivo (tela 09) e amostras de tema (tela 06) */
+  --c-arquivo-cinza: #2a3644;
+  --c-arquivo-imagem: #7a2a8c;
+  --c-arquivo-imagem-icone: #ff7ae0;
+  --c-arquivo-pdf: #d1253b;
+  --c-arquivo-app: #0a3550;
+  --c-tema-ciano: #00dff5;
+  --c-tema-roxo: #7b3cff;
+  --c-tema-magenta: #ff42c8;
+  --c-tema-prata: #c9d2dc;
+
+  /* superfícies compostas (vidro, gradientes) */
+  --c-borda-busca: rgba(77, 232, 255, 0.55);
+  --c-borda-cartao: #294d60;
+  --c-borda-indicador: #1d4054;
+  --c-indicador: rgba(12, 23, 35, 0.85);
+  --c-risco-curva: rgba(var(--c-acento-rgb), 0.32);
+  --grad-campo-busca: linear-gradient(180deg, rgba(13, 33, 49, 0.82), rgba(8, 22, 34, 0.9));
+  --grad-cartao-vidro: linear-gradient(160deg, rgba(16, 36, 50, 0.85), rgba(10, 26, 38, 0.92));
+  --grad-cartao-ativo: linear-gradient(160deg, rgba(9, 35, 51, 0.9), rgba(9, 30, 44, 0.95));
+  --brilho-topo-vidro: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  /* roda de abas (ficha 03) */
+  --c-roda-base: rgba(7, 21, 34, 0.72);
+  --c-roda-base-borda: #12364a;
+  --c-roda-cartao: #0d1824;
+  --c-roda-cartao-ativo: #0d1926;
+  --c-roda-cartao-borda: #36596e;
+  --c-roda-etiqueta: #0a1724;
+  --c-roda-etiqueta-borda: #00a7d2;
+  --c-roda-fechar: #152939;
+  --c-roda-nova: #092235;
+  --c-roda-nova-borda: #00a8da;
+  --c-roda-contador: #0d1a26;
+  --c-roda-contador-borda: #24667e;
+  /* Ctrl+Tab (ficha 04) */
+  --c-ct-overlay: rgba(4, 11, 19, 0.62);
+  --c-ct-cartao: #0f1823;
+  --c-ct-cartao-sel: #0d2235;
+  --c-ct-cartao-borda: #285368;
+  --c-ct-cabecalho: #111c29;
+  --c-ct-tecla: #091923;
+  --c-ct-tecla-borda: #008fb0;
+  --c-ct-dica: #b8c6d7;
+  --c-ct-icone-roxo: #a35cff;
+  --grad-previa-texto: linear-gradient(90deg, #0a121c 38%, rgba(10, 18, 28, 0.55) 62%, rgba(10, 18, 28, 0) 85%);
+  --c-ct-linha: rgba(17, 30, 43, 0.9);
+  /* barra de endereço (ficha 07) */
+  --c-be-overlay: rgba(4, 10, 18, 0.5);
+  --c-be-painel: rgba(12, 24, 35, 0.94);
+  --c-be-painel-borda: #00b8d7;
+  --c-be-campo: #102532;
+  --c-be-campo-borda: #52d7f5;
+  --c-be-rotulo: #cfdfed;
+  --c-be-sel: #0b3443;
+  --c-be-sel-borda: #00dfff;
+  --c-be-divisor: #354b5b;
+  --r-be-painel: 29px;
+  --r-be-campo: 27px;
+  /* páginas internas (fichas 06, 08, 09) */
+  --c-int-painel: rgba(10, 21, 33, 0.82);
+  --c-int-painel-borda: #123a50;
+  --c-int-ativo: #0b2332;
+  --c-int-ativo-borda: #00e7ff;
+  --c-int-icone-borda: #15566d;
+  --c-int-botao: #0b1823;
+  --c-int-botao-borda: #254456;
+  --c-int-busca: #0c2230;
+  --c-int-tabela: rgba(9, 21, 33, 0.88);
+  --c-int-tabela-borda: #18516a;
+  --c-int-cartao: rgba(13, 23, 35, 0.9);
+  --c-int-cartao-borda: #21475e;
+  --c-int-linha: rgba(11, 21, 31, 0.9);
+  --c-int-linha-borda: #193447;
+  --c-int-campo: #0b1420;
+  --c-int-campo-borda: #223c4d;
+  --c-int-chip: #101a27;
+  --c-int-chip-borda: #29485d;
+  --c-int-caixa: #101c2a;
+  --c-int-caixa-borda: #203b4d;
+  --c-int-acao-borda: #52768a;
+  --c-int-dialogo-fundo: rgba(2, 6, 12, 0.62);
+
+  /* Barra fixa (fileira de abas + barra de endereço), tamanho de navegador comum */
+  --nb-abas-h: 40px;
+  --nb-barra-h: 46px;
+  --nb-aba-h: 32px;
+  --nb-aba-larg: 220px;
+  --nb-aba-min: 44px;
+  --nb-botao: 32px;
+  --nb-campo-h: 34px;
+  --nb-janela-larg: 46px;
+  --nb-icone: 17px;
+  --nb-fav: 16px;
+  --nb-texto: 13px;
+  --nb-texto-campo: 14px;
+  --r-nb-aba: 10px;
+  --c-nb-abas: #04080e;
+  --c-nb-barra: #0a1521;
+  --c-nb-aba-hover: rgba(255, 255, 255, 0.05);
+  --c-nb-campo: #050c14;
+  --c-nb-campo-borda: #1e3a4d;
+  --c-nb-botao-hover: rgba(var(--c-acento-rgb), 0.1);
+  --c-nb-fechar-janela: #e81123;
+  --c-nb-separador: #18293a;
+  --c-toggle-on: #00b9e3;
+  --t-menu: 22px;
+  --t-titulo-secao: 26px;
+  /* configurações (ficha 06) */
+  --c-icone-escudo: rgba(var(--c-acento-rgb), 0.38);
+  /* fundo claro atrás dos favicons (favicons escuros somem no tema escuro) */
+  --c-fav-fundo: rgba(236, 242, 248, 0.88);
+  --c-fav-borda: rgba(255, 255, 255, 0.22);
+  --c-status-ok: #19d36b;
+  --grad-tema-ciano: radial-gradient(circle, #06344a 62%, var(--c-tema-ciano) 64%);
+  --grad-tema-roxo: linear-gradient(135deg, var(--c-tema-roxo) 50%, #3a1a8c 50%);
+  --grad-tema-magenta: linear-gradient(135deg, var(--c-tema-magenta) 50%, #8c1a6c 50%);
+  --grad-tema-prata: linear-gradient(135deg, var(--c-tema-prata) 50%, #3c4652 50%);
+  /* aba anônima (ficha 10) */
+  --c-anon-texto-2: #bab4c0;
+  --grad-anon-busca: linear-gradient(180deg, rgba(36, 14, 37, 0.85), rgba(26, 12, 27, 0.92));
+  --c-roda-faixa: rgba(3, 7, 12, 0.92);
+  --c-roda-escurece: rgba(3, 8, 14, 0.32);
+  --c-roda-brilho-centro: rgba(var(--c-acento-rgb), 0.28);
+
+  /* ---------- fontes (não identificadas na imagem; escolha anotada em DECISIONS.md) */
+  --f-ui: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'Fira Mono', 'Cascadia Mono', Consolas, monospace;
+  --fw-fino: 200;
+  --fw-normal: 400;
+  --fw-medio: 500;
+  --fw-forte: 600;
+  --fw-negrito: 700;
+  --fw-titulo: 600;
+  --fw-relogio: 200;
+
+  /* ---------- tamanhos de texto (px na janela-base) */
+  --t-mini: 11px;
+  --t-micro: 14px;
+  --t-legenda: 16px;
+  --t-pequeno: 18px;
+  --t-corpo: 20px;
+  --t-endereco: 21px;
+  --t-medio: 23px;
+  --t-titulo-cartao: 26px;
+  --t-titulo-pagina: 32px;
+  --t-titulo-anonimo: 44px;
+  --t-titulo-hero-site: 76px;
+  --t-relogio: 136px;
+
+  /* ---------- raios (px) */
+  --r-pequeno: 10px;
+  --r-medio: 16px;
+  --r-cartao-artigo: 16px;
+  --r-menu: 24px;
+  --r-linha: 20px;
+  --r-painel: 22px;
+  --r-cartao-aba: 28px;
+  --r-barra-topo: 32px;
+  --r-campo-grande: 46px;
+  --r-pill: 999px;
+
+  /* ---------- espaçamentos (px) */
+  --e-xs: 4px;
+  --e-sm: 8px;
+  --e-12: 12px;
+  --e-md: 16px;
+  --e-20: 20px;
+  --e-lg: 24px;
+  --e-28: 28px;
+  --e-xl: 32px;
+  --e-40: 40px;
+  --e-xxl: 48px;
+  --e-respiro: 64px;
+  --e-pagina: 40px;
+  --e-gap-abas: 24px;
+
+  /* ---------- bordas (px) */
+  --b-normal: 1px;
+  --b-ativo: 2px;
+  --b-selecionado: 3px;
+  --b-seletor: 4px;
+
+  /* ---------- desfoques */
+  --d-vidro: 18px;
+  --d-roda: 2px;
+  --d-endereco: 7px;
+  --d-ctrl-tab: 16px;
+
+  /* ---------- brilhos (raio e opacidade do design-tokens.json) */
+  --g-sutil: 0 0 10px rgba(var(--c-acento-rgb), 0.22);
+  --g-medio: 0 0 18px rgba(var(--c-acento-rgb), 0.42);
+  --g-forte: 0 0 32px rgba(var(--c-acento-rgb), 0.65);
+  --g-texto: 0 0 24px rgba(var(--c-acento-rgb), 0.35);
+  --g-magenta-sutil: 0 0 10px rgba(var(--c-magenta-rgb), 0.22);
+  --g-magenta-medio: 0 0 18px rgba(var(--c-magenta-rgb), 0.42);
+  --g-magenta-forte: 0 0 32px rgba(var(--c-magenta-rgb), 0.65);
+  --g-interno: inset 0 0 18px rgba(var(--c-acento-rgb), 0.1);
+  --sombra: 0 18px 48px rgba(0, 0, 0, 0.55);
+
+  /* ---------- tempos de animação */
+  --a-hover: 160ms;
+  --a-roda-abre: 150ms;
+  --a-roda-fecha: 600ms;
+  --a-roda-escalonamento: 18ms;
+  --a-ctrl-tab: 120ms;
+  --a-barra-topo: 180ms;
+  --a-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* "Reduzir movimento" do sistema: transições instantâneas (o atraso de fechar a roda continua) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --a-hover: 0ms;
+    --a-roda-abre: 0ms;
+    --a-roda-escalonamento: 0ms;
+    --a-ctrl-tab: 0ms;
+    --a-barra-topo: 0ms;
+  }
+}
